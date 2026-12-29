@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23e52b87'/%3E%3Cpath fill='%23fff' d='M13 10h12v17L40 10h15L36 31l20 23H40L25 36v18H13Z'/%3E%3C/svg%3E">
 <title>Kewin World</title>
 <style>
 *{box-sizing:border-box;user-select:none;touch-action:none}
@@ -290,6 +291,9 @@ article button{display:block;margin:20px auto 10px;font-size:21px}
  #info:has(#work) button{padding:6px}
  #modal article:has(#work) #resume{margin:6px auto 4px}
 }
+#fullscreen[aria-pressed=true]{background:#7336a8}
+#screenNote{position:fixed;left:50%;transform:translateX(-50%);top:22%;text-align:center;max-width:90vw;width:390px;background:#23103af5;padding:12px 16px;border:1px solid #ffc8ef;border-radius:20px;pointer-events:none;z-index:5}
+:fullscreen{background:#140540}
 </style>
 <canvas id="view"></canvas>
 <div id="hud" hidden>
@@ -316,7 +320,9 @@ article button{display:block;margin:20px auto 10px;font-size:21px}
 <button id="play" class="cta">GIOCA</button>
 <div id="touchHint">Muovi la levetta e trascina lo sfondo per guardarti intorno.</div><div id="keys"><div><kbd>WASD</kbd> Muoviti</div><div><kbd>E</kbd> Interagisci</div><div><kbd>F</kbd> Auto</div></div>
 </main></div>
-<div id="tools"><button id="audio" aria-label="Audio"><svg width="23" height="23" viewBox="0 0 24 24"><path fill="white" d="M2 9H6L12 4V20L6 15H2Z"/><path id="waves" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button><button id="help" aria-label="Istruzioni e pausa">?</button><button id="phone" aria-label="Cellulare (J)" hidden></button></div>
+<div id="tools"><button id="audio" aria-label="Audio"><svg width="23" height="23" viewBox="0 0 24 24"><path fill="white" d="M2 9H6L12 4V20L6 15H2Z"/><path id="waves" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button><button id="help" aria-label="Istruzioni e pausa">?</button><button id="phone" aria-label="Cellulare (J)" hidden></button>
+<button id="fullscreen" title="Schermo intero" aria-label="Schermo intero" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path id="fullIcon" d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div>
+<div id="screenNote" role="status" hidden></div>
 <div id="modal" hidden><article><h2 id="title"></h2><div id="info"></div><button class="cta" id="resume"></button></article></div>
 <script type="module">
 // Avvio da CDN con riserva locale se la rete è assente o lenta.
@@ -3035,6 +3041,34 @@ function drawAtlas(){
 }
 const navyCss='#211337';
 addEventListener('resize',drawAtlas);
+// Allarga il documento intero, inclusi telefono, dialoghi e controlli touch.
+const fullButton=$('fullscreen');
+const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+let noteTimeout;
+function updateFullButton(){
+ const on=isFull();
+ fullButton.setAttribute('aria-pressed',String(on));
+ fullButton.title=on?'Esci dallo schermo intero':'Schermo intero';
+ fullButton.setAttribute('aria-label',fullButton.title);
+ $('fullIcon').setAttribute('d',on?'M3 9H9V3M15 3V9H21M21 15H15V21M9 21V15H3':'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15');
+ $('screenNote').hidden=true;
+ requestAnimationFrame(()=>{resize();drawAtlas()})
+}
+fullButton.onclick=async()=>{
+ const root=document.documentElement;
+ const enter=root.requestFullscreen||root.webkitRequestFullscreen;
+ const leave=document.exitFullscreen||document.webkitExitFullscreen;
+ try{
+ if(isFull())await leave.call(document);
+ else await enter.call(root)
+ }catch{
+ $('screenNote').textContent='Schermo intero non disponibile in questo browser. Puoi continuare a giocare qui o aprire il link in un altro browser.';
+ $('screenNote').hidden=false;clearTimeout(noteTimeout);
+ noteTimeout=setTimeout(()=>{$('screenNote').hidden=true},5400)
+ }
+};
+document.addEventListener('fullscreenchange',updateFullButton);
+document.addEventListener('webkitfullscreenchange',updateFullButton);
 $('mapbox').onclick=()=>{if(mode==='game')atlas()};
 
 function interaction(){

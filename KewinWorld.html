@@ -306,6 +306,23 @@ article button{display:block;margin:20px auto 10px;font-size:21px}
 #info .mobile .pane .repair{color:#8bf5d4;border:1px solid #79ddc345}
 .mobile .letter{background:#fbe7d4;color:#552448;border-radius:14px;padding:17px 15px;text-align:center;margin:15px 0;font-weight:650}
 .mobile .letter svg{margin:0 auto 9px;color:#c02e70}
+/* Diario della coppia, accessibile dal telefono. */
+.mobile .together{border:1px solid #ffffff24;background:linear-gradient(140deg,#70285f,#45276e 72%);padding:14px;border-radius:22px;text-align:center;margin:0 0 12px;box-shadow:inset 0 2px 6px #ffc3f117}
+.mobile .portraits{display:flex;justify-content:center;align-items:center;margin:0 auto 8px}
+.mobile .portraits .avatar{width:63px;height:63px;border:2px solid #fff}
+.mobile .portraits b{background:#ff4482;border-radius:50%;border:2px solid #ffe6f4;width:32px;height:32px;margin:0 -8px;z-index:1;line-height:28px}
+.mobile .together h4{font-size:19px;margin:0 0 7px}
+#info .mobile .together small{color:#fff3fb;font-size:12px}
+.mobile .together progress{margin:8px 0;accent-color:#58f8cc}
+#info .mobile .pane .milestone{background:linear-gradient(110deg,#ffdea1,#ffad93);color:#441535}
+#info .mobile .pane .milestone small{color:#692746}
+#info .mobile .pane .argue{border:1px solid #e58092;background:#58193d}
+#info .mobile .pane .journey{justify-content:flex-start;text-align:left;background:linear-gradient(105deg,#472867,#281d45);border:1px solid #ffffff24}
+#info .mobile .pane .journey small{color:#f4c9fa}
+#info .mobile .pane .journey:hover{background:#743e93}
+#info .mobile .pane .addr{border:1px solid #6be4da75;color:#8ef6e8}
+#info .mobile .album{font-size:14px;margin:12px 0;padding-left:14px;border-left:3px solid #ff7fae}
+#date .meters{gap:4px;flex-wrap:wrap}
 </style>
 <canvas id="view"></canvas>
 <div id="hud" hidden>
@@ -1282,7 +1299,7 @@ function chapterScene(){
 // Le scelte nominate sono salvate separatamente dal punto di lettura.
 // I percorsi si ricostruiscono anche dopo aver chiuso il gioco.
 function screenplay(id){
- const romance=love.partner===3,otherLove=love.partner!==null&&!romance;
+ const romance=love.partner===3&&!onBreak(),otherLove=love.partner!==null&&love.partner!==3;
  const m=memories,seq=[],K='Kewin',L='Luca',D='Dario',R='Rita',N='Nina',M='Mia',E='Elia',B='Milo';
  const line=(name,text,mood='talk')=>seq.push({name,text,mood});
  function ask(key,...choices){
@@ -1514,7 +1531,7 @@ function ensureTheatre(){
  theatre={room,eye,renderer,pair,bits}
  }
 }
-function setupDuo(name,mood,id,dateBoy=null){
+function setupDuo(name,mood,id,dateBoy=null,preview=null){
  const partner=name==='Kewin'?chapters[id]?.[3]||'Luca':name;
  let other=boys.find(a=>a.name===partner)||(partner==='Dario'?friend:cast[partner]||luca);
  if(dateBoy!==null)other=typeof dateBoy==='number'?boys[dateBoy]:dateBoy;
@@ -1561,8 +1578,45 @@ function setupDuo(name,mood,id,dateBoy=null){
  for(let k=0;k<4;k++)tube(set,k%2?0x9b195a:0xbf2966,j*(2.5+.23*k),1.3,-1,.39,3,.4);
  for(let k=0;k<7;k++)orb(set,gold,j*2.24,.4+k*.36,-.7,.085,.085,.085,false)
  }
- t.seated=dateBoy!==null&&(id===2||id===14)&&mood!=='kiss'&&mood!=='dance';
- if(t.seated){
+ // Scenografie del mercato e del salotto. Il panorama cambia con la casa.
+ if(id===16)for(let side of [-1,1]){
+ let x=2.48*side;
+ box(set,0x964856,x,.73,-.6,1.53,.81,.65);
+ for(let j=-2;j<=2;j++){
+ box(set,j%2?white:0xf94b71,x+.3*j,2.17,-.55,.305,.33,.68);
+ for(let k=0;k<2;k++)orb(set,k?gold:0x65dd91,x+.24*j,1.24+.19*k,-.49,.25,.25,.25)
+ }}
+ if(id===15){
+ let green=(preview??love.pair?.home)===1;
+ box(set,green?0x204e50:0x74355c,0,1.35,-1.7,7,3.9,.2);
+ box(set,0xffd998,0,1.12,-1.47,6.7,.09,.08);
+ box(set,0xffc692,1.96,1.79,-1.34,1.95,1.67,.1);
+ box(set,green?0x78bdb2:0x422c88,1.96,1.79,-1.25,1.76,1.46,.1);
+ orb(set,0xffdf83,2.37,2.22,-1.09,.34,.34,.15,false);
+ for(let j=0;j<5;j++){
+ let x=1.27+j*.34;
+ if(green)mesh(set,'cone',j%2?0x295a4c:0x25896b,x,1.46,-1.1,.64,.78+.17*(j%3),.25);
+ else{box(set,0x392659,x,1.29,-1.1,.3,.49+.22*(j%3),.1);box(set,gold,x,1.43,-1,.1,.12,.08,false)}
+ }
+ box(set,0xfbc897,1.96,1.79,-.93,.065,1.46,.06);
+ for(let j of [-1,1])box(set,0xf16e87,1.96+j*.94,1.78,-.87,.23,1.8,.22);
+ box(set,0xf7b667,-1.91,1.95,-1.33,1.1,1.03,.12);
+ box(set,0x5d2156,-1.91,1.95,-1.23,.99,.92,.1);
+ heart(set,0xff6694,-1.91,1.94,-1,.52);
+ tube(set,0xf8ac60,-2.62,.92,0,.052,1.85,.052);
+ mesh(set,'cone',0xffda8b,-2.62,1.93,0,.83,.76,.83,false);
+ const sofa=green?0x229595:0xa24672;
+ box(set,sofa,0,.79,-.42,4.52,1.22,.44);
+ box(set,sofa,0,.28,.21,4.67,.37,1.37);
+ for(let j of [-1,1]){
+ box(set,sofa,j*2.15,.66,.23,.48,.79,1.27);
+ box(set,j>0?0xffb255:0xff7ac0,j*1.72,.87,.02,.54,.67,.34).rotation.z=j*.32
+ }
+ if(love.pair?.gifts>1)heart(set,0xfbd664,.15,1.97,-1,.37)
+ }
+ t.seated=dateBoy!==null&&(id===2||id===14||id===15)&&mood!=='kiss'&&mood!=='dance';
+ t.sofa=id===15;
+ if(t.seated&&!t.sofa){
  for(let j of [-1,1]){
  box(set,0x792753,1.37*j,.91,-.36,1.13,1.35,.17);
  box(set,0xb22f73,1.37*j,.79,-.245,.97,1.45,.14);
@@ -1626,11 +1680,12 @@ function act(now,force=false){
  outer.rotation.x=dance?-1.6-.61*w:laugh?-.87:shy&&talking?-1.19:-.1;
  outer.rotation.z=side*(dance?.94:.14);
  if(t.seated){
- root.position.set(side*1.15,-.16,0);
+ root.position.set(side*(t.sofa?.73:1.15),-.16,0);
  root.rotation.y=-side*.71;
  body.rotation.x+=(talking?.07:.025)+.021*w;
  inner.rotation.x=-1.32+(talking?.23*w:0);
  inner.rotation.z=side*.16;outer.rotation.x=-.74;
+ if(t.sofa){inner.rotation.x=-.6;outer.rotation.x=-.3;root.rotation.y=-side*.44}
  if(hand){inner.rotation.x=-1.5;body.rotation.z=side*.15}
  }
  if(kiss){
@@ -1649,7 +1704,7 @@ function act(now,force=false){
 }
 function playScene(id){
  let bookmark='read'+id;
- if([2,4,8,9].includes(id)&&memories['route'+id]!==love.partner){delete memories[bookmark];memories['route'+id]=love.partner}
+ if([2,4,8,9].includes(id)&&memories['route'+id]!== (onBreak()?'pausa':love.partner)){delete memories[bookmark];memories['route'+id]=onBreak()?'pausa':love.partner}
  let seq=screenplay(id);
  let at=Math.min(seq.length-1,memories[bookmark]||0);
  // Un dialogo interrotto si riapre sulla stessa battuta.
@@ -1738,8 +1793,8 @@ function ending(){
  'Sul telo le ombre si avvicinano. In piazza si alza un applauso.',
  'Per novanta secondi si vedono solo due sedie vuote. Poi la piazza si volta.',
  'Le strade si uniscono al ponte. Il pubblico resta in silenzio ancora un momento.'
- ][e]+'</p><p>'+ (love.partner===null?'Ridi con Dario in ultima fila. Stasera non devi scegliere nessuno. La tua storia continua.':boyName(love.partner)+' ti prende la mano. «'+profiles[love.partner].sweet+'»')+'</p>',[
- love.partner===null?['♥　Apri il cellulare',phone]:['♥　Dopo i titoli · Una sera con '+boyName(love.partner),()=>extraTime(love.partner)],
+ ][e]+'</p><p>'+ (onBreak()?'Luca incrocia il tuo sguardo. Vi siete promessi di darvi tempo.':love.partner===null?'Ridi con Dario in ultima fila. Stasera non devi scegliere nessuno. La tua storia continua.':boyName(love.partner)+' ti prende la mano. «'+profiles[love.partner].sweet+'»')+'</p>',[
+ love.partner===null||onBreak()?['♥　Apri il cellulare',phone]:['♥　Dopo i titoli · Una sera con '+boyName(love.partner),()=>extraTime(love.partner)],
 ['Rivedi la scelta al Belvedere',()=>{resume();delete memories.read8;delete memories.read9;delete memories.read10;stage=8;memories.replay=true;if(screen){let panel=screen.children[0];panel.geometry.dispose();panel.material.map.dispose();panel.material.dispose();screen.removeFromParent();screen=null}syncStory();save()}]],'CONTINUA');
  $('still').getContext('2d').drawImage(filmArt(e),0,0)
 }
@@ -2130,6 +2185,7 @@ function sendGesture(i,key,j){
  g.interest=Math.min(100,before+v[2]);
  rememberMail({from:i,when:phoneTime(love.phoneClock||0),read:true,id:++love.serial,outgoing:true,
   reply:gift?'🎁 Per te · '+v[0]:v[0],text:gift?v[3]:v[1],effect:'Interesse +'+(g.interest-before)+' · '+g.interest+'%'+(gift?' · −'+v[1]+' €':'')});
+ if(love.partner!==null&&love.partner!==i)envy(i,gift?'hai mandato un regalo a':'hai scritto un messaggio romantico a');
  sound(gift?'cash':'item');planInvitation(i);save();phoneThread(i)
 }
 // Un chiarimento gratuito per serata conclusa. La fiducia si recupera parlando.
@@ -2161,7 +2217,7 @@ function planInvitation(i){
 }
 const phoneUnread=()=>love.inbox.filter(m=>!m.read).length;
 function phoneBadge(){
- const n=phoneUnread()+(love.pending?1:0),button=$('phone');
+ const n=phoneUnread()+(love.pending||onBreak()&&!love.inbox.some(m=>m.from===3&&!m.read)?1:0),button=$('phone');
  if(button.dataset.count===String(n))return;
  button.dataset.count=n;
  button.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M5 2h3q1 0 1.3 1l1 4.5q.15.8-.5 1.4l-2 2q2.1 3.8 5.7 5.5l1.9-2q.6-.6 1.5-.4l4 1q1.1.25 1.1 1.4V20a2 2 0 0 1-2.2 2C10 21.4 2.6 14 2 4.4 2 3 3.2 2 5 2Z"/></svg><kbd>J</kbd>'+(n?' <b>'+n+'</b>':'');
@@ -2176,6 +2232,12 @@ let lastPhoneSession=null;
 function tickPhone(dt){
  if(lastPhoneSession!==love){lastPhoneSession=love;phoneBadge()}
  love.phoneClock=(love.phoneClock||0)+dt;
+ if(onBreak()&&love.draft.wait>0){
+ const d=love.draft;d.wait=Math.max(0,d.wait-dt);
+ if(!d.wait){
+ d.phase=2;pairText(couple(),'Sono pronto a parlare. Ho lasciato la cinepresa a casa. Ti aspetto al Belvedere, se ti va.');
+ toast('Luca ti aspetta al Belvedere · Apri il telefono');save();return
+ }}
  love.next-=dt;if(love.next>0)return;
  love.next=38+Math.floor(rand()*32);
  // Quando l'interesse è reciproco il ragazzo si fa avanti anche se c'è già un invito.
@@ -2188,7 +2250,7 @@ function tickPhone(dt){
  toast('♥ '+boyName(lead)+' ti ha scritto. Apri il telefono!');sound('item');save();return
  }
  const open=love.inbox.filter(m=>!m.reply);
- const contacts=love.guys.map((g,i)=>i).filter(i=>love.guys[i].met&&!open.some(m=>m.from===i));
+ const contacts=love.guys.map((g,i)=>i).filter(i=>!(onBreak()&&i===3)&&love.guys[i].met&&!open.some(m=>m.from===i));
  let hidden=open.filter(m=>m.from===-1).length;
  if(!contacts.length&&hidden>=2)return;
  let anonymous=hidden<2&&(!contacts.length||love.lastMail!=='blind'&&contacts.every(i=>love.guys[i].invites>0)&&rand()<.48);
@@ -2277,7 +2339,7 @@ const appArt=[
 function appIcon(i){return '<span class="tile" style="overflow:'+(i===3?'hidden':'visible')+';background:linear-gradient('+appArt[i][0]+')"><svg viewBox="0 0 64 64" fill="white" aria-hidden="true">'+appArt[i][1]+'</svg>'+(i===1&&phoneUnread()?'<span class="count">'+phoneUnread()+'</span>':'')+'</span>'}
 function phoneState(i){
  let g=love.guys[i];
- return love.partner===i?'♥ Fidanzato':g.ex?'Ex':g.kiss?'Primo bacio':g.dates?g.dates+' app.':g.met?'In rubrica':'Da conoscere'
+ return love.partner===i?(onBreak()?'In pausa':together(couple())?'Convivente':'♥ Fidanzato'):g.ex?'Ex':g.kiss?'Primo bacio':g.dates?g.dates+' app.':g.met?'In rubrica':'Da conoscere'
 }
 
 // Una sola finestra modale. Ogni app sostituisce il contenuto del display.
@@ -2299,6 +2361,8 @@ function phonePage(title,body,options=[],back=null){
  return el
 }
 function phoneTasks(){
+ if(love.draft?.pause)return [['Tu e Luca · '+(love.draft.wait?'Pausa in corso':love.draft.phase?'Ricucire il rapporto':'Dobbiamo parlare'),pauseScene,'argue']];
+ if(love.draft?.pair)return [['Riprendi · '+love.draft.scene[0],renderPair,'inbox']];
  if(love.pending)return [['⚡ Chiarisci la situazione',()=>jealousy(),'inbox']];
  if(love.draft)return [['Riprendi l’appuntamento con '+boyName(love.draft.i),()=>startDate(love.draft.i),'inbox']];
  return []
@@ -2307,8 +2371,9 @@ function phoneTasks(){
 function phone(){
  if(mode!=='game'&&mode!=='dialog')return;
  let tasks=phoneTasks(),msg=love.inbox.find(m=>!m.read)||love.inbox.find(m=>!m.reply);
- const status=love.partner===null?'Single':'Con '+boyName(love.partner);
+ const status=love.partner===null?'Single':onBreak()?'Pausa con Luca':'Con '+boyName(love.partner);
  let card=['Cuori in valle',status+' · '+love.guys.filter(g=>g.met).length+' di 4 contatti',4,phoneDates];
+ if(love.partner!==null){let c=couple();card=['Noi due · '+boyName(c.i),pairHint(c),c.i,pairHub]}
  if(msg)card=[msg.from<0?'Numero anonimo':boyName(msg.from),msg.text,msg.from,()=>phoneThread(msg.from,msg.id)];
  if(tasks.length)card=['Cuori in valle',tasks[0][0],love.pending?.other??love.draft?.i,tasks[0][1]];
  let home=valleyWallpaper()+'<div class="clock"><span><svg width="15" height="17" viewBox="0 0 16 18"><path fill="white" fill-rule="evenodd" d="M8 18C-15 -6 31 -6 8 18ZM8 4a3 3 0 1 0 .01 6A3 3 0 0 0 8 4"/></svg>Monterenzio</span><time>'+phoneTime(love.phoneClock||0)+'</time></div>';
@@ -2326,13 +2391,16 @@ function phoneContacts(){
 }
 function phoneDates(){
  let options=phoneTasks();
+ if(love.partner!==null&&!options.length){
+ const c=couple();options.push(['♥　Noi due · '+boyName(c.i)+'<small>'+pairHint(c)+'</small>',pairHub,'inbox'])
+ }
  profiles.forEach((p,i)=>{
  let g=love.guys[i];
  if(!g.met)return;
  options.push([badgeAvatar(i)+'<span class="meta">'+p.name+'<small>Interesse '+g.interest+'%　·　Fiducia '+g.trust+'/5</small><progress max="100" value="'+g.interest+'"></progress><small>Appuntamenti　'+g.dates+(g.kiss?'　♥ Bacio':'')+'</small></span>',()=>profile(i,phoneDates),'contact'])
  });
  if(!love.guys.some(g=>g.met))options.push(['Apri la rubrica',phoneContacts,'inbox']);
- let intro='<div class="sub"><span>'+(love.partner===null?'Single':'♥ Con '+boyName(love.partner))+'</span><span>Gayometro '+hp+'%</span></div>';
+ let intro='<div class="sub"><span>'+(love.partner===null?'Single':onBreak()?'In pausa con Luca':'♥ Con '+boyName(love.partner))+'</span><span>Gayometro '+hp+'%</span></div>';
  if(!love.guys.some(g=>g.met))intro+='<div class="bio">'+badgeAvatar(4)+'<p>Chi ti ha fatto girare la testa, Kewin? Scambiatevi i numeri per fissare il primo appuntamento.</p></div>';
  phonePage('Incontri',intro,options,phone)
 }
@@ -2347,9 +2415,10 @@ function profile(i,back=phoneContacts){
  }else{
   intro+='<div class="bars"><b>Interesse '+g.interest+'%</b><progress value="'+g.interest+'" max="100"></progress>Fiducia '+g.trust+'/5　·　Appuntamenti '+g.dates+'<small class="hintLove">'+loveHint(g)+'</small></div>';
   if(!love.pending&&!love.draft){
-   if(canMend(g))options.push(['Parliamone · '+(g.cleanDate?'Aumenta':'Recupera')+' fiducia',()=>makeUp(i),'repair']);
-   if(partner)options.push(['♥ Un momento insieme',()=>extraTime(i),'inbox']);
-   options.push(['Invita a un appuntamento',()=>startDate(i),partner?'':'inbox']);
+   if(partner)options.push(['♥ Noi due · '+(together(couple())?'Casa nostra':'Vita di coppia'),pairHub,'inbox']);
+   if(canMend(g)&&!(partner&&couple().issue))options.push(['Parliamone · '+(g.cleanDate?'Aumenta':'Recupera')+' fiducia',()=>makeUp(i),'repair']);
+   if(partner&&couple().issue)options.push(['Chiarisci · '+couple().issue[0],pairTalk,'argue']);
+   options.push([partner?'Scegli un’uscita insieme':'Invita a un appuntamento',()=>partner?pairPlaces():startDate(i),partner?'':'inbox']);
    if(g.kiss&&!partner)options.push([love.partner!==null?'Parla dei tuoi sentimenti':'Chiedigli di essere il tuo ragazzo',()=>propose(i)]);
   }
   let thread=love.inbox.filter(m=>m.from===i);
@@ -2404,6 +2473,7 @@ function phoneThread(i,id){
    }
    let guy=anonymous?active.surprise.guy:i;
    if(anonymous){love.guys[guy].met=true;active.reply+=' · '+boyName(guy)}
+   if(guy===love.partner){save();return pairPlaces()}
    startDate(guy,!!active.lead)
   }
   if(love.pending||love.draft)options.push(...phoneTasks());
@@ -2434,13 +2504,17 @@ function pullTwist(){
  love.lastTwist=love.draw.at(-1);
  return love.draw.pop()
 }
-function datePanel(i,title,who,text,mood,choices,tag='ICED BAR',extra='',leave=null){
+function datePanel(i,title,who,text,mood,choices,tag='ICED BAR',extra='',leave=null,location=null,preview=null){
  let g=love.guys[i],name=boyName(i);
  menu(title,'<div id="story"><div id="date"><div class="strip">'+tag+'　·　'+name+'</div><div class="duo" id="duo"></div><div class="line"><b>'+who+'</b><p>'+text+'</p></div><div class="meters"><span>Interesse '+g.interest+'%</span><span>Fiducia '+g.trust+' / 5</span><span>'+extra+'</span></div><progress max="100" value="'+g.interest+'"></progress></div></div>',
  choices.map(([label,fn],j)=>[(choices.length>1?'<span class="num">'+(j+1)+'</span>':'')+label,fn]),'ESCI',leave);
  const out=love.draft?.outing||mood==='kiss'&&g.onLocation;
  if(out)$('duo').style.background=i<2?'radial-gradient(circle at 17% 48%,#ffeaad 0 7%,transparent 7.3%),linear-gradient(#6665bc,#ffa29d 68%,#ffc26b)':'radial-gradient(ellipse at 50% 0%,#9167cd,#2d124a 80%)';
- setupDuo(who,mood,out?11+i:2,i);save()
+ const venue=location??(love.draft?.pair?love.draft.scene[1]:out?11+i:2);
+ if(venue===15)$('duo').style.background='linear-gradient(115deg,#49224e,#b75472 55%,#53295f)';
+ if(venue===12||venue===16)$('duo').style.background='linear-gradient(#458cbb,#ffd29b 70%,#638477)';
+ if(venue===14||venue===13)$('duo').style.background='radial-gradient(ellipse at 50% 0%,#9167cd,#2d124a 80%)';
+ setupDuo(who,mood,venue,i,preview);save()
 }
 function shortScene(i,title,lines,done){
  let n=0;
@@ -2522,6 +2596,8 @@ function startDate(i,invited=false){
  renderDate()
 }
 function renderDate(){
+ if(love.draft?.pair)return renderPair();
+ if(onBreak())return pauseScene();
  let d=love.draft;if(!d)return phone();
  let i=d.i,g=love.guys[i],p=profiles[i],row=d.script[d.n];
  if(row?.place)d.outing=true;
@@ -2596,7 +2672,10 @@ function romantic(i,type){
 }
 function sideline(i){
  let g=love.guys[i];g.ex=true;g.cleanDate=false;g.flirt=false;g.open=false;g.promise=false;
- if(love.partner===i)love.partner=null;
+ if(love.partner===i){
+ for(let m of love.inbox)if(m.from===i&&!m.reply){m.read=true;m.reply='Invito chiuso';m.replaced=true}
+ love.partner=null;love.pair=null;refreshDoor()
+ }
  let a=boys[i];if(i===3)syncStory();else a.p.set(a.home[0],ground(...a.home),a.home[1]);
 }
 function jealousy(){
@@ -2610,7 +2689,7 @@ function jealousy(){
  [committed?'Parliamone. Non voglio fare finta di nulla.':'Non ho promesso l’esclusiva. Possiamo parlarne?',()=>{pending.step='talk';jealousy()}]
  ],'Gelosia')
  }
- const done=()=>{love.pending=null;save();resume()};
+ const done=()=>{love.pending=null;if(committed&&love.partner===other)envy(i,'hai flirtato con');save();resume()};
  if(pending.step==='leave')return datePanel(other,'Dimmelo guardandomi',o,['La prossima volta non aspettare che sia io a chiedertelo.','Avrei preferito saperlo sul sentiero, da soli. Sei sicuro?','Avrei voluto togliere il trucco prima di questa conversazione.','Mi fa male. Però preferisco sapere come finisce.'][other],'quiet',[
  ['Confermo. Chiudiamo qui.',()=>{sideline(other);old.trust=Math.max(0,old.trust-2);old.interest=Math.max(0,old.interest-18);romantic(i,type)}],
  ['Aspetta. Voglio parlarne.',()=>{pending.step='talk';jealousy()}]
@@ -2624,24 +2703,477 @@ function jealousy(){
  ['Ho bisogno di stare da solo. Chiudiamola qui.',()=>{sideline(other);fresh.flirt=false;fresh.promise=false;done()}]
  ],'Gelosia')
 }
+
+// Le scene a due usano la stessa bozza persistente degli appuntamenti.
+// I luoghi sono indici di stops. 15 indica il salotto privato.
+const houses=[
+ ['Mansarda in piazza',-18,-2.5,90,'Piazza Neon · finestre sui tetti e serate con gli amici.'],
+ ['Casa sull’Idice',-206,1251,150,'Parco Idice · una veranda sul verde e colazioni al sole.']
+];
+const outings=[
+ ['La cometa delle 23',8,12,'Abbiamo portato una coperta e due bicchieri. Ci sono nuvole fino a Bologna. Il mio primo appuntamento da fidanzato dell’anno è un disastro.',
+ ['Disegniamo le nostre costellazioni sulle luci del paese.','Quella fila laggiù è il tuo profilo. Guarda, c’è perfino il ciuffo.','heart'],
+ ['Scendiamo a prendere una cioccolata e aspettiamo.','Ti avviso, se spunta una stella mentre siamo giù la colpa è tua.','laugh'],
+ 'C’è un desiderio che ho paura di dirti. Tu come ci vedi fra dieci anni?',
+ ['Con gli occhiali da lettura, a litigare su chi li ha persi.','Lo sai che per un attimo ci ho visti davvero?'],
+ ['Non ho un piano. Vorrei scegliere con te, anno per anno.','Mi piace. Cominciamo col prossimo inverno.']],
+ ['Picnic in fuga',6,12,'Il vento si è preso la tovaglia. Un bassotto si è preso un panino. È rimasta una pesca. Signor Kewin, a lei il piano B.',
+ ['Metà per uno. Il nocciolo lo piantiamo in un vaso.','Lo chiamiamo Pesco dei Miracoli, se sopravvive a noi due.','laugh'],
+ ['Salviamo la coperta e andiamo a piedi nudi nel prato.','Aspetta! Tienimi la mano, sono una frana senza scarpe.','hand'],
+ 'Una coppia di ragazzi ci ha appena chiesto di fare una foto a tutti e quattro. Ti va?',
+ ['Sì, chiediamogli di tenerla per noi.','Gli ho dato il telefono. Mettiti qua, vicino a me.'],
+ ['Preferisco una foto di noi due, quando saremo soli.','Allora la faccio io. Hai ancora un po’ di pesca sul naso.']],
+ ['Il lento fuori tempo',7,13,'È partita una canzone lenta. So fare esattamente due passi. Entrambi col piede sbagliato.',
+ ['Io ne so uno. Insieme arriviamo a tre.','Se finisco al pronto soccorso dirò che è stato amore.','dance'],
+ ['Usciamo dalla pista. Balliamo dietro le casse.','Solo noi. E un tecnico delle luci che fa il tifo.','dance'],
+ 'Mia zia ci sta guardando. Non le ho ancora detto di noi. Mi si è chiuso lo stomaco.',
+ ['Vuoi che resti qui mentre vai a salutarla?','Sì. Dopo le parlo da solo. Grazie per avermelo chiesto.'],
+ ['Andiamo a prenderci un po’ d’aria.','Ci voleva. Posso ballare ancora un po’ qui con te?']],
+ ['Seconda visione',8,14,'Al cinema all’aperto hanno montato le bobine al contrario. Il protagonista ha appena divorziato prima di conoscere suo marito.',
+ ['Ridoppiamo il film sottovoce. Tu fai entrambi i mariti.','«Avvocato, mi restituisca il mio futuro ex sposo!»','laugh'],
+ ['Mi racconti il primo film in cui ti sei riconosciuto?','Era una commedia tremenda. Però quei due si tenevano per mano.','hand'],
+ 'Da ragazzino guardavo sempre chi si alzava durante un bacio gay. Adesso sto guardando te.',
+ ['Ti va di appoggiarti qui sulla mia spalla?','Sì. Stavolta resto fino alla fine.'],
+ ['Vuoi dirmi cosa ti passava per la testa?','Che un giorno sarei venuto qui col mio ragazzo. E guarda un po’.']],
+ ['Domenica al mercato',4,16,'Abbiamo dieci euro immaginari e una regola. Ognuno sceglie una cosa che racconti l’altro. Cosa prenderesti?',
+ ['Due arance. Ti illumini appena entra il sole.','Tu saresti un peperoncino. Piccolo, rosso e impossibile da ignorare.','laugh'],
+ ['Un barattolo di miele. So quanto tempo ci metti ad aprirti.','E io che volevo fare il brillante. Vieni qui, tesoro.','heart'],
+ 'Il fruttivendolo ci ha chiesto se siamo fratelli. A me ogni volta viene da ridere per il nervoso.',
+ ['Se per te va bene, gli dico che sei il mio fidanzato.','Sì. E chiedigli anche due sacchetti, prima che mi cada tutto.'],
+ ['Non dobbiamo spiegazioni a nessuno. Andiamo al banco dei fiori?','Sì. Voglio scegliere un fiore per te.']],
+ ['Caffè senza telefoni',2,2,'Patto solenne. Chi guarda il telefono per primo sparecchia. Puoi farmi una domanda che non mi hai mai fatto.',
+ ['Qual è la prima cosa che hai notato di me?','Il modo in cui ti giri quando qualcuno ride. Sorridi prima di capire la battuta.','shy'],
+ ['Quando hai capito che ero più di un flirt?','Quando ti ho voluto chiamare per raccontarti una cosa noiosissima.','heart'],
+ 'Sta vibrando il mio. È mia madre. Ha appena scritto «Lo porti domenica?».',
+ ['Se ti fa piacere, vengo. Però mi dici come si chiama il cane.','Oscar. Non dargli niente sotto il tavolo. Sa fingere di svenire.'],
+ ['Sono emozionato. Possiamo iniziare con un caffè a tre?','Ottima idea. Un pranzo da noi dura fino alle sette di sera.']],
+ ['Cartoline dal futuro',3,11,'Ho due francobolli e un’idea. Scriviamoci una cartolina da aprire tra un anno. Come comincia la tua?',
+ ['«Caro amore, spero che non ci siamo abituati a dircelo.»','Ti rubo la parola amore. Ho sempre avuto paura di scriverla.','shy'],
+ ['«Se hai ancora la mia felpa, considerala ufficialmente tua.»','Troppo tardi. L’ho già messa nella foto del profilo.','laugh'],
+ 'Vorrei dirti qualcosa anche a voce. A volte ho paura di essere quello che ama di più.',
+ ['A me capita quando ti guardo dormire. Non credo si possa misurare.','Che buffi. Facciamo la stessa cosa a turni.'],
+ ['Che cosa potrei fare per fartelo sentire più spesso?','Lasciami un biglietto ogni tanto. Anche solo sulla moka.']],
+ ['Una sera in vetrina',0,13,'Nina ci ha chiesto di provare i vestiti per la sfilata. Sulla mia sedia c’è una giacca piena di piume.',
+ ['Ti accompagno in passerella con la corona di strass.','Che il paese sappia finalmente chi comanda. Nina, ovviamente.','dance'],
+ ['Come ti senti con quella giacca? Puoi anche cambiarla.','Mi sento un cigno un po’ nervoso. Ma ho voglia di provarci.','shy'],
+ 'Un fotografo vuole metterci sulla locandina. Non mi aspettavo tutta questa attenzione.',
+ ['Guardiamo gli scatti insieme e decidiamo domani.','Mi piace avere tempo. E mi piace come mi guardi nella seconda foto.'],
+ ['Possiamo anche tenere la foto solo per noi.','Da incorniciare. Con il tuo nome scritto nei brillantini.']]
+];
+const domestic=[
+ ['La cena dei nostri', 'Tra un’ora arrivano i nostri genitori. Mio padre ha scritto «come devo presentare Kewin a tua nonna?». Ho spento il forno per sbaglio.',
+ ['Al forno penso io. Tu come vorresti presentarmi?','Come il mio compagno. Era così semplice quando l’ho detto a te.','hand'],
+ ['Vogliamo chiamare tua nonna insieme?','Ha risposto «quello bello con gli occhiali?». Sto piangendo.','laugh'],
+ 'Mancano due sedie e un po’ di coraggio. Chi apre la porta?',
+ ['Apriamo insieme. Poi mi dai un segnale se vuoi fare una pausa.','Due strette di mano. Così lo sai solo tu.'],
+ ['Vado io. Tu finisci il sugo, chef.','Non fargli vedere il disastro in cucina!']],
+ ['Domenica in pigiama','Piove. Ho trovato una vecchia scatola di foto mentre spostavo i libri. Questo sono io da piccolo, col vestito di mia cugina.',
+ ['Che sorriso enorme. Ti ricordi chi ha scattato la foto?','Mia sorella. Ha conservato anche il fiocco.','shy'],
+ ['Ti faccio vedere la mia foto con le scarpe di mamma?','Sì! Per favore dimmi che avevano il tacco a spillo.','laugh'],
+ 'Se potessimo dire una cosa a quei due bambini?',
+ ['Un giorno avrete una casa dove potete essere voi stessi.','E una cassettiera intera per i trucchi.'],
+ ['Vi innamorerete di un ragazzo che vi farà ridere così.','Gli farei vedere come ti sta il mio pigiama.']],
+ ['La chiave di scorta','Ho trovato il vicino in pianerottolo con una torta. Ha detto «benvenuti, ragazzi». Mi sono commosso davanti all’ascensore.',
+ ['Lo invitiamo per un caffè?','Prima togliamo le mutande dal termosifone, ti prego.','laugh'],
+ ['Gli lasciamo due fette della nostra crostata.','Con un biglietto firmato da entrambi.','heart'],
+ 'Mi piacerebbe che qualcuno avesse una chiave per le emergenze. Chi scegliamo?',
+ ['Dario. Ma solo dopo avergli spiegato cosa vuol dire emergenza.','Niente irruzioni per il karaoke, ricevuto.'],
+ ['Prima conosciamo meglio i vicini. Non c’è fretta.','Per adesso ne faccio una copia e la tengo al lavoro.']],
+ ['Luce a candela','È saltata la corrente. Ho urtato tre scatole e salutato la lampada pensando fossi tu.',
+ ['Stasera sono gelosissimo della lampada. Vieni a ballare.','Lei non mi pestava i piedi, però.','dance'],
+ ['Usiamo il forno spento come frigo e mangiamo il gelato.','Prendo due cucchiai e il piumone.','laugh'],
+ 'Al buio ti confesso una cosa. La prima notte qui non ho chiuso occhio. Era tutto troppo bello.',
+ ['Io mi sono alzato tre volte per leggere i nostri nomi sul citofono.','Domani ci metto anche un cuoricino.'],
+ ['Stanotte se non dormi svegliami.','Ti prendo in parola. Anche se sono le quattro.']]
+];
+const personal=[
+ ['Farina sulla maniglia','Ho rifatto il cornetto storto del nostro primo caffè. Dentro il sacchetto c’è anche il disegno della mia futura pasticceria. Vedi il tavolo in fondo?','Il nostro tavolo','Ho paura che quando aprirò il negozio ti stancherai dei miei orari.','La domenica mattina tengo il forno spento. È la parte del progetto che mi piace di più.'],
+ ['Un sentiero tutto nostro','Sul retro della mappa ho segnato il punto in cui ho smesso di controllare se qualcuno ci vedeva tenendoci per mano. Ti ricordi?','Una bussola incisa','La squadra parte ogni sabato. A volte mi sembra di dover scegliere tra loro e te.','Una volta al mese scegli tu la strada. E io lascio a casa il cronometro.'],
+ ['Cambio di scena','Aurora Boreale ha un regalo per te. È il suo primo ventaglio. Elio invece vorrebbe che gli leggessi la dedica senza ridere.','Il ventaglio di Aurora','Quando mi aspettano fuori dal camerino mi viene paura che tu preferisca Aurora a me.','Stasera mi tolgo le ciglia e resto qui. Voglio che l’ultimo applauso sia per Elio.'],
+ ['Il minuto ritrovato','Ho montato un minuto di tutte le volte che mi hai fatto ridere fuori campo. Alla fine si sente la mia voce che dice «eccolo». È la prima volta che ti ho visto.','La bobina con la tua voce','Mi rintano in sala montaggio e ti lascio fuori. A volte è più facile tagliare una scena che dirti perché sto male.','Quando sto per chiudermi ti dirò «pausa». E ti dirò anche quando torno, promesso.']
+];
+const disputes=[
+ ['La sedia vuota','Avevamo detto alle otto. Alle nove il cameriere ha tolto il tuo piatto. Non mi hai neanche scritto.','Ho perso la cognizione del tempo. Mi dispiace averti lasciato lì da solo.','La prossima volta ti avviso appena capisco che farò tardi.','Ho anche io una vita. Potevi ordinare.'],
+ ['Il video nella storia','Hai messo online quel video mentre ballavo in cucina. Mi imbarazza e adesso lo stanno girando anche al lavoro.','Lo tolgo subito. Era un momento nostro, avrei dovuto chiedertelo.','Prima di postare qualcosa di noi te lo faccio vedere.','È solo una storia, domani sparisce.'],
+ ['L’ennesimo turno','È la terza volta che cambiamo programma per il lavoro. Vorrei almeno sapere quando ci vediamo.','Ho dato per scontato che fossi sempre disponibile. Mi dispiace.','Scegliamo una sera solo nostra e segniamola entrambi.','Se vuoi fare programmi, trovati un segretario.'],
+ ['Il bucato rosa','Le lenzuola sono rosa. Di nuovo. E sono tre sere che pulisco da solo mentre tu mi dici che lo farai domani.','Hai ragione. Stasera tocca a me, compreso il bagno.','Facciamo i turni. E il bucato rosso lo tengo separato, giuro.','Se ti dà tanto fastidio, fallo tu.'],
+ ['Due chiavi, zero privacy','Hai dato la chiave di casa a un amico senza chiedermelo. Sono uscito dalla doccia e l’ho trovato sul divano.','Mi dispiace. Gli chiedo di restituirla oggi stesso.','Da oggi decidiamo insieme chi può entrare.','Sei esagerato. È anche casa mia.']
+];
+
+// Stato indipendente per ogni relazione. Creazione differita per le partite già avviate.
+function couple(){
+ const i=love.partner;
+ if(i===null)return null;
+ if(love.pair?.i!==i)love.pair={i,bond:25,trips:0,nights:0,round:[],home:null,issue:null,album:[],gifts:0,arguments:0};
+ return love.pair
+}
+function together(c){return c?.home!=null}
+function recordPair(c,label){
+ c.album.unshift(label);c.album.length=Math.min(16,c.album.length)
+}
+function pairChange(c,points,trust=0){
+ const g=love.guys[c.i],old=c.bond;
+ c.bond=Math.min(100,Math.max(0,c.bond+points));
+ g.trust=Math.max(0,Math.min(5,g.trust+trust));
+ return c.bond-old
+}
+function pairText(c,txt){
+ rememberMail({from:c.i,text:txt,when:phoneTime(love.phoneClock||0),read:false,reply:'Diario di coppia',replaced:true,id:++love.serial});
+ sound('item')
+}
+function readyHome(c){
+ return c.trips>=3&&c.bond>=60&&love.guys[c.i].trust>=4&&!c.issue
+}
+function readyGift(c){
+ return !c.issue&&(c.trips>=2&&!c.gifts||together(c)&&c.nights>=2&&c.gifts===1)
+}
+function homeLabel(c){return houses[c.home][0]}
+function pairHint(c){
+ if(c.issue)return 'C’è qualcosa da chiarire · '+c.issue[0];
+ if(together(c))return homeLabel(c)+' · '+c.nights+' serate in casa';
+ return readyHome(c)?'Siete pronti per scegliere casa':'Per la convivenza · 3 uscite, intesa 60% e fiducia 4/5'
+}
+function pairHub(){
+ let c=couple();if(!c)return phoneDates();
+ if(love.pending)return jealousy();
+ if(love.draft)return startDate(love.draft.i);
+ let i=c.i,g=love.guys[i],name=boyName(i);
+ const intro='<div class="together"><div class="portraits">'+badgeAvatar(4)+'<b>♥</b>'+badgeAvatar(i)+'</div><h4>Kewin e '+name+'</h4><small>Intesa '+c.bond+'%　·　Fiducia '+g.trust+'/5　·　Uscite '+c.trips+'</small><progress max="100" value="'+c.bond+'"></progress><small>'+pairHint(c)+'</small></div>';
+ let opts=[];
+ if(c.issue)opts.push(['Parliamone · '+c.issue[0],pairTalk,'argue']);
+ if(readyGift(c))opts.push(['✦ Una sorpresa da '+name,()=>startPair('gift'),'milestone']);
+ opts.push(['Scegli un’uscita insieme',pairPlaces,'inbox']);
+ if(together(c)){
+ opts.push(['⌂　Torna a casa<small>'+homeLabel(c)+'</small>',goHome,'addr']);
+ }else opts.push(['Andiamo a convivere?',viewHomes,readyHome(c)?'milestone':'addr']);
+ if(canMend(g)&&!c.issue)opts.push(['Confidarsi · + fiducia',()=>makeUp(i),'repair']);
+ opts.push(['Un momento insieme',()=>extraTime(i)],['Ricordi e decisioni',pairDiary],['Parla della rottura',breakUp]);
+ phonePage('Noi due',intro,opts,phoneDates)
+}
+function pairDiary(){
+ const c=couple();
+ let intro='<div class="sub"><span>Tu e '+boyName(c.i)+'</span><span>'+c.trips+' uscite</span></div>';
+ if(c.gifts)intro+='<div class="letter">♥ '+personal[c.i][2]+(c.gifts>1?'<br>La foto del trasloco':'')+'</div>';
+ intro+=c.album.map(t=>'<div class="album">'+t+'</div>').join('')||'<p>Scegli la prima uscita per cominciare il vostro diario.</p>';
+ phonePage('Ricordi',intro,[],pairHub)
+}
+function pairPlaces(){
+ let c=couple();
+ if(race>0)return menu('Consegna in corso','Finisci il giro prima di partire in due.',[['Torna al telefono',pairHub]]);
+ if(c.round.length===outings.length){c.previous=c.round.at(-1);c.round=[]}
+ let order=outings.map((_,n)=>n).filter(n=>!c.round.includes(n));
+ if(!c.round.length&&c.previous!=null)order.push(...order.splice(order.indexOf(c.previous),1));
+ const opts=order.map(n=>[outings[n][0]+'<small>'+stops[outings[n][1]][0]+'　·　Andateci insieme →</small>',()=>startPair('out',n),'journey']);
+ opts.push(['Cena classica all’Iced Bar',()=>startDate(c.i)]);
+ phonePage('Dove andiamo?', '<div class="sub">Scegli una meta. Viaggerete in auto.</div>',opts,pairHub)
+}
+function envy(i,how){
+ const c=couple();if(!c||i===c.i||c.issue)return;
+ const who=boyName(i),ex=love.guys[i].ex?'il tuo ex ':'';
+ c.issue=['Gelosia · '+who,'So che '+how+' '+ex+who+'. '+['Mi sono perfino bruciato la mano pensando a voi due.','Non voglio passare la serata a controllarti il telefono.','Ci ho già fatto una battuta in camerino. Poi sono rimasto solo e mi è passata la voglia di ridere.','Mi sono costruito un film intero su voi due. Ho bisogno che tu mi dica cosa è successo.'][c.i],
+ 'Capisco che ti faccia male. Ti racconto com’è andata, senza nasconderti nulla.','Decidiamo insieme cosa per noi è un flirt e quali limiti vogliamo darci.','Sei geloso di chiunque. Fattene una ragione.'];
+ pairChange(c,-7,-1);recordPair(c,'Una domanda su '+who);
+ pairText(c,'Mi è rimasto un dubbio su '+who+'. Possiamo parlarne in privato? Apri Noi due.')
+}
+function pairTalk(){
+ let c=couple();if(!c?.issue)return pairHub();
+ let [title,line,sorry,plan,harsh]=c.issue;
+ function choose(action,answer){
+ const good=action>0;
+ c.repair=good?(action===2?'Grazie. Avevo paura che avresti fatto finta di nulla. Ora voglio capire come cambiano le cose.':'Mi va di trovare una soluzione insieme. Ho bisogno che sia una promessa che puoi mantenere.'):'Non riesco a parlarne mentre mi tratti così. Prendiamoci un momento.';
+ c.pact=answer;
+ if(!good&&!c.cold){pairChange(c,-5,-1);c.cold=true}
+ if(!good&&c.i===3&&!c.pausedOnce)return askForSpace(c,true);
+ save();pairTalk()
+ }
+ if(!c.repair)return datePanel(c.i,title,boyName(c.i),line,'quiet',shuffle([[sorry,()=>choose(2,plan)],[plan,()=>choose(1,sorry)],[harsh,()=>choose(0,'')]]),'Ne parliamo?','Intesa '+c.bond+'%');
+ function settle(stay){
+ let last=c.issue[0];
+ if(stay){
+ pairChange(c,8,1);recordPair(c,'Pace fatta · '+last);c.issue=null;c.cold=false;sound('item')
+ }
+ c.repair=null;c.pact=null;save();
+ if(!stay)return pairHub();
+ datePanel(c.i,'Facciamo pace',boyName(c.i),['Vieni, ho tenuto da parte l’ultima fetta. La tagliamo in due?','Domani mattina ti aspetto per due passi. Niente telefoni.','Ti abbraccio forte. Occhio che il mascara stasera non è waterproof.','Mi va di riprovarci. La parte difficile la giriamo insieme.'][c.i],'hand',[['Resta qui con me.',pairHub]],'Noi due','Intesa '+c.bond+'%')
+ }
+ let options=c.pact?[[c.pact,()=>settle(true)],['Ci devo pensare. Riparliamone dopo.',()=>settle(false)]]:[['Mi fermo. Ti lascio un po’ di spazio.',()=>settle(false)]];
+ datePanel(c.i,title,boyName(c.i),c.repair,c.pact?'shy':'quiet',options,'Ne parliamo?','Intesa '+c.bond+'%')
+}
+function pairSurprise(c){
+ let i=c.i,p=personal[i],home=c.gifts===1;
+ return [home?'Una foto per il frigo':p[0],home?15:[2,12,13,14][i],
+ home?'Ho stampato la foto del trasloco. Siamo seduti sul pavimento, circondati dagli scatoloni. Guarda cosa ho scritto dietro.':p[1],
+ ['Aspetta. Fammi guardare bene. Voglio ricordarmi questo istante.',home?'«Il primo giorno in cui casa ha avuto il tuo nome.»':'Speravo che ti emozionassi anche tu. Ho dovuto fare le prove davanti allo specchio.','shy'],
+ ['Posso abbracciarti? Mi vengono sempre le parole sbagliate.',home?'Sì, e leggila. Ho scritto «Da qui cominciano le cose più belle».':'Per questo ho scelto te. Ti capisco anche quando non ti vengono.','hand'],
+ home?'Mi prometti che ogni anno ne faremo una uguale?':p[3],
+ [home?'Sì, sul pavimento. Anche quando avremo un divano enorme.':'Dimmi cosa posso fare quando ti senti così.',home?'Appuntamento qui, esattamente fra un anno.':p[4]],
+ [home?'Sì, ma stavolta ci mettiamo anche una pianta.':'Non ti chiedo di cambiare. Troviamo un modo insieme.',home?'E vediamo chi cresce di più, noi o lei.':p[4]]]
+}
+function startPair(kind,n=0){
+ const c=couple();if(!c||love.draft||love.pending)return pairHub();
+ if(race>0)return menu('Consegna in corso','Concludi la consegna per iniziare la serata.');
+ const home=kind==='home',gift=kind==='gift',place=kind==='out';
+ if(home&&!together(c)||gift&&!readyGift(c)||place&&c.round.includes(n))return pairHub();
+ let scene;
+ if(place){
+ const [title,site,...story]=outings[n];
+ scene=[title,...story];travel(stops[site][1],stops[site][2]);safe=8
+ }else if(home){
+ const [title,...story]=domestic[c.nights%domestic.length];scene=[title,15,...story]
+ }else scene=pairSurprise(c);
+ love.draft={i:c.i,pair:true,kind,n,scene,step:0};
+ renderPair()
+}
+function renderPair(){
+ const c=couple(),d=love.draft,i=c.i,g=love.guys[i],name=boyName(i);
+ const [title,set,opening,a,b,ask,x,y]=d.scene;
+ const label=d.kind==='gift'?'Sorpresa':d.kind==='home'?homeLabel(c):stops[outings[d.n][1]][0];
+ const page=(msg,mood,options)=>datePanel(i,title,name,msg,mood,options,label,'Intesa '+c.bond+'%');
+ if(d.kind==='out'&&c.promise&&!d.remembered)return page(c.promise+'. Te la ricordi, la promessa che ci siamo fatti al Belvedere? Grazie per aver trovato tempo per noi.',['shy','hand'][d.n%2],[['Me la ricordo. Stasera siamo qui per questo.',()=>{d.remembered=true;delete c.promise;renderPair()}]]);
+ function first(k){d.pick=k;d.step=1;renderPair()}
+ function next(){d.step=2;renderPair()}
+ if(!d.step)return page(opening,'talk',[[a[0],()=>first(0)],[b[0],()=>first(1)],['Sono distratto. Ti dispiace se guardo il telefono?',()=>first(2)]]);
+ if(d.step===1){
+ const chosen=d.pick===2?['','Ti aspettavo da tutto il giorno. Speravo che per dieci minuti ci fossimo solo noi.','quiet']:d.pick?b:a;
+ return page(chosen[1],chosen[2],[['Continua →',next]])
+ }
+ if(d.step===2){
+ if(d.pick===2)return page('Che succede, Kewin? Se c’è qualcosa che ti preoccupa preferisco saperlo.','quiet',[
+ ['Scusa. Lo metto via, ti ascolto.',()=>{d.recovered=true;d.step=3;renderPair()}],
+ ['Ne facciamo sempre una tragedia. Me ne vado.',()=>finish(2)]]);
+ d.step=3
+ }
+ if(d.step===3)return page(ask,'shy',[[x[0],()=>finish(0)],[y[0],()=>finish(1)]]);
+ function finish(k){
+ if(d.step===4)return;
+ d.step=4;d.end=k;
+ const good=k!==2,trip=d.kind==='out',gift=d.kind==='gift';
+ const recent=d.kind==='home'?'serata in casa':title;
+ const delta=pairChange(c,good?(d.recovered?6:gift?10:trip?14:7):-8,good?(d.recovered?0:1):-1);
+ d.delta=delta;
+ if(!gift){g.dates++;g.cleanDate=good}
+ if(trip){
+ c.round.push(d.n);c.trips++;
+ if(good&&!c.keepsake){
+ c.keepsake={n:d.n,answer:k};recordPair(c,'Una frase della prima uscita · «'+d.scene[6+k][0]+'»')
+ }
+ if(good&&c.trips<=outings.length)gainHP(1)
+ }else if(!gift)c.nights++;
+ if(gift&&good){c.gifts++;c.notifiedGift=false}
+ recordPair(c,(good?'♥ ':'Una serata storta · ')+title+(gift&&good?' · '+(c.gifts===1?personal[i][2]:'Foto del trasloco'):''));
+ if(!c.issue){
+ if(!good)c.issue=['Il telefono fra noi','Ti ho visto allontanarti durante la nostra '+(d.kind==='home'?recent:'uscita')+'. Mi sono sentito di troppo.','Mi dispiace di averti lasciato lì. Non ti ho ascoltato.','Alla prossima uscita teniamo entrambi i telefoni in tasca.','Ho ben altro da fare che stare sempre con te.'];
+ else if(trip&&c.trips%3===0)c.issue=disputes[c.arguments++%3];
+ else if(d.kind==='home'&&c.nights%3===1)c.issue=disputes[3+Math.floor(c.nights/3)%2];
+ if(c.issue)pairText(c,'Vorrei parlarti di una cosa. Quando hai un momento, apri Noi due.')
+ }
+ if(!c.issue&&readyGift(c)&&!gift&&!d.pauseAfter&&!c.notifiedGift){c.notifiedGift=true;pairText(c,'Ho preparato una cosa per te. Ci vediamo nella sezione Noi due?')}
+ if(c.i===3&&!c.pausedOnce){
+ c.turningPoint??=4+Math.floor(rand()*3);
+ d.unexpected=trip&&good&&c.trips>=c.turningPoint&&!c.issue;
+ d.pauseAfter=d.unexpected||!good&&g.trust<=3
+ }
+ if(good)sound('item');else sound('ouch');
+ save();renderPair()
+ }
+ function close(fn){
+ love.draft=null;save();fn()
+ }
+ const reply=d.end===2?'Pensavo che avessimo entrambi voglia di stare qui. Stasera mi hai ferito.':(d.end?y:x)[1];
+ const opts=[];
+ if(d.pauseAfter)return page(reply,'quiet',[['Luca vuole dirti qualcosa…',()=>askForSpace(c,!d.unexpected)]]);
+ if(c.issue)opts.push(['Dobbiamo parlare · '+c.issue[0],()=>close(pairTalk)]);
+ else if(readyGift(c))opts.push(['Scopri la sorpresa',()=>close(()=>startPair('gift'))]);
+ else if(readyHome(c)&&!together(c))opts.push(['Parliamo di convivenza',()=>close(viewHomes)]);
+ opts.push(['Noi due',()=>close(pairHub)],['Torna in città',()=>close(resume)]);
+ datePanel(i,title,name,reply,d.end===2?'quiet':d.kind==='gift'?'heart':'hand',opts,label,(d.delta>=0?'+':'')+d.delta+' intesa')
+}
+
+// Le due entrate corrispondono a punti liberi del mondo, fuori dalle missioni.
+let doorMarker,doorAddress=-1;
+function refreshDoor(){
+ const c=couple(),addr=c?.home??-1;
+ if(addr===doorAddress)return;
+ if(doorMarker)doorMarker.removeFromParent();
+ doorMarker=null;doorAddress=addr;
+ if(addr<0)return;
+ const [name,x,z]=houses[addr];let y=ground(x,z);
+ const m=doorMarker=group(world,x,y+.08,z);
+ ring(m,0x65ffe3,0,.03,0,3.8);
+ heart(m,pink,0,2.1,0,.85);
+ sign(m,'Casa nostra',0,3.15,0,3.4,.74,0x68ffdc)
+}
+function viewHomes(){
+ const c=couple();if(!c||love.draft||love.pending)return pairHub();
+ if(together(c))return atHome();
+ const available=readyHome(c);
+ const goals=[[c.trips>=3,c.trips+' / 3 uscite da fidanzati'],[c.bond>=60,c.bond+' / 60 di intesa'],[love.guys[c.i].trust>=4,love.guys[c.i].trust+' / 4 di fiducia'],[!c.issue,c.issue?'Chiarite la discussione':'Niente litigi in sospeso']];
+ let intro='<div class="sub">Trasloco · spesa una tantum<span>'+cash+' €</span></div><div class="bars">'+goals.map(([ok,t])=>'<small>'+(ok?'✓':'○')+'　'+t+'</small>').join('')+'</div>';
+ if(cash<90)intro+='<p>Per le spese del trasloco puoi fare un turno alle Poste, al Conad o al bar.</p>';
+ let options=houses.map(([name,,,price,description],j)=>[name+' · '+price+' €<small>'+description+'</small>',()=>moveProposal(j),'journey',!available||cash<price||race>0]);
+ if(race>0)intro+='<p>Finisci prima la consegna.</p>';
+ if(c.issue)options.push(['Chiarisci con '+boyName(c.i),pairTalk,'argue']);
+ options.push(['Scegli un’altra uscita',pairPlaces]);
+ phonePage('Casa insieme',intro,options,pairHub)
+}
+function moveProposal(j,agreement=null){
+ const c=couple(),i=c.i,name=boyName(i),[addr,x,z,price]=houses[j];
+ if(!readyHome(c)||together(c)||cash<price||race>0||love.draft||love.pending)return pairHub();
+ const concern=['Lavoro di notte. Come facciamo a non diventare due coinquilini che si lasciano post-it sulla porta?','Ogni tanto devo stare da solo. Anche se ti amo. Ce lo possiamo dire senza sentirci in colpa?','Per me casa è il posto dove posso togliere la parrucca o tenerla. Vorrei poter invitare le ragazze del collettivo.','Quando monto un film perdo il conto delle ore. Mi aiuti a lasciare il lavoro fuori dalla camera?'][i];
+ if(!agreement)return datePanel(i,'Due nomi sul citofono',name,concern,'shy',[
+ [['Facciamo colazione insieme quando torni.','Teniamoci una mattina a settimana ciascuno per sé.','Una cena al mese con tutto il collettivo. Cucino io.','Dopo cena, computer chiuso e passeggiata insieme.'][i],()=>moveProposal(j,'Il nostro rito · '+['colazione all’alba','una mattina per sé','cena con il collettivo','due passi dopo cena'][i])],
+ ['La domenica facciamo il punto. Ci diciamo cosa ci serve e decidiamo insieme.',()=>moveProposal(j,'Il nostro rito · domenica senza telefoni')],
+ ['Vorrei aspettare ancora un po’.',pairHub]
+ ],addr,'Intesa '+c.bond+'%');
+ function commit(){
+ if(c!==couple()||together(c)||cash<price||race>0||!readyHome(c))return pairHub();
+ c.home=j;c.ritual=agreement;cash-=price;
+ recordPair(c,'Le chiavi · '+addr);refreshDoor();save();travel(x,z);safe=8;sound('match');burst(hero.p,true);
+ datePanel(i,'Benvenuto a casa',name,['Il primo caffè sul pavimento. Le tazze sono nell’unico scatolone senza etichetta.','Ho già messo due paia di scarponi sulla porta. Questa volta quando dico «torno a casa» penso a te.','Ti ho lasciato metà dell’armadio. Va bene, un terzo. Però la prima serata qui è tutta tua.','Ho filmato il citofono. Poi ho spento tutto. Il primo bacio qui voglio ricordarmelo senza premere play.'][i],'heart',[['Apri la porta',atHome],['Esci in città',resume]],addr,'−'+price+' €',null,15)
+ }
+ datePanel(i,addr,name,'Sì, Kewin. Voglio svegliarmi con te. '+agreement+'. Per il trasloco la tua quota è di '+price+' €. Ci stai?','hand',[
+ ['Sì, andiamo a convivere · '+price+' €',commit],['Riguardiamo le case',viewHomes],['Aspettiamo. Voglio pensarci.',pairHub]
+ ],'Il trasloco','Saldo '+cash+' €',null,15,j)
+}
+function goHome(){
+ const c=couple();if(!together(c))return pairHub();
+ if(race>0)return menu('Consegna in corso','Prima porta il pacco all’Iced Bar.');
+ let [,x,z]=houses[c.home];travel(x,z);safe=8;atHome()
+}
+function atHome(){
+ const c=couple();if(!together(c)||love.draft||love.pending)return pairHub();
+ const i=c.i,name=boyName(i),next=domestic[c.nights%domestic.length][0];
+ let opts=[['Una sera in casa · '+next,()=>startPair('home')]];
+ if(c.issue)opts.unshift(['Parliamo di noi',pairTalk]);
+ else if(readyGift(c))opts.unshift(['Ho una sorpresa per te',()=>startPair('gift')]);
+ else opts.push(['Un momento sul divano',()=>datePanel(i,homeLabel(c),name,['Ho preparato due cornetti. Uno è un po’ storto. Indovina di chi è.','Ho portato qui la coperta che usavamo sul sentiero. Ci stiamo ancora in due.','Sul palco mi chiamano Aurora. Quando giri la chiave e dici «Elio, sono a casa» mi vengono ancora i brividi.','Ho tenuto da parte i nostri biglietti in ultima fila. Oggi le poltrone più belle del mondo sono queste.'][i],'hand',[['Ti va un bacio?',()=>datePanel(i,'Solo noi',name,'Sì. Vieni qui.','kiss',[['Resta ancora un po’.',atHome]],homeLabel(c),'♥',null,15)],['Restiamo così.',atHome]],homeLabel(c),'♥',null,15)]);
+ opts.push(['Noi due',pairHub]);
+ datePanel(i,homeLabel(c),name,c.issue?'Mi piacerebbe chiarire prima di andare a letto.':c.ritual+'. Ce lo siamo promesso quando abbiamo preso le chiavi. Che facciamo stasera?',c.issue?'quiet':'talk',opts,'Casa nostra','Intesa '+c.bond+'%',null,15)
+}
+
+// La pausa è una bozza persistente. Solo il tempo effettivo in città fa avanzare l'attesa.
+function onBreak(){return !!love.draft?.pause}
+function askForSpace(c,fight){
+ c.pausedOnce=true;c.repair=null;c.pact=null;c.cold=false;
+ recordPair(c,'Una pausa · '+(fight?c.issue?.[0]||'Parole di troppo':'Una proposta di lavoro'));
+ for(let m of love.inbox)if(m.from===3&&!m.reply){m.read=true;m.reply='Invito sospeso';m.replaced=true}
+ pairChange(c,-12,-1);
+ love.draft={pause:true,i:3,phase:0,wait:0,fight,attempts:0};
+ syncStory();save();pauseScene()
+}
+function pauseScene(){
+ if(!onBreak())return phone();
+ const c=couple(),d=love.draft,g=love.guys[3];
+ const page=(title,msg,opts,mood='quiet',place=2)=>datePanel(3,title,'Luca',msg,mood,opts,'Una pausa','Intesa '+c.bond+'%',null,place);
+ function go(phase){
+ if(phase===8)d.back=d.phase;
+ if(phase===5&&!d.recalled)phase=9;
+ d.phase=phase;save();pauseScene()
+ }
+ function wait(seconds){
+ d.wait=seconds;d.phase=1;save();resume();toast('Dagli spazio · '+seconds+' secondi in città. Luca ti scriverà.')
+ }
+ function endIt(){
+ sideline(3);love.draft=null;g.trust=2;g.interest=Math.min(g.interest,55);save();
+ shortScene(3,'Due strade',[[null,'Ti ho amato davvero. Oggi scelgo di salutarti bene. Prenditi cura di te, Kewin.','quiet']])
+ }
+ function refuse(){d.attempts++;d.recalled=false;pairChange(c,-3,0);go(6)}
+ function reunite(){
+ if(!onBreak())return;
+ c.issue=null;c.repair=null;c.cold=false;pairChange(c,15,1);g.trust=Math.max(g.trust,4);
+ g.interest=Math.max(g.interest,70);g.flirt=true;g.cleanDate=true;love.draft=null;
+ c.promise=d.promise;recordPair(c,'Di nuovo insieme · '+d.promise);save();sound('match');burst(hero.p,true);
+ datePanel(3,'Un nuovo inizio','Luca','Sì, Kewin. Voglio riprovarci. '+(together(c)?'Stasera torno a casa. Mi aspetti sul divano?':'Domani ti passo a prendere. Voglio cominciare con una cosa piccola, come un caffè.'),'hand',[
+ ['Rimaniamo qui ancora un po’.',pairHub],['Torniamo in città.',resume]
+ ],'Di nuovo insieme','Intesa '+c.bond+'%',null,12)
+ }
+ if(d.phase===0)return page('Ho bisogno di una pausa',(d.fight?'Quando abbiamo litigato ho avuto paura di quello che stiamo diventando. Non voglio che farci male diventi normale.':'Mi hanno offerto tre mesi su un set a Roma. Ho pensato subito a cosa avresti voluto tu. Non so più distinguere i miei desideri dai nostri.')+' Ho bisogno di una pausa. '+(together(c)?'Dormo da Dario per un po’. ':'')+'Ti scrivo io quando sono pronto.',[
+ ['Mi fa male, ma rispetto la tua scelta. Aspetterò.',()=>wait(25)],
+ ['O mi dici adesso cosa vuoi o impazzisco.',()=>go(7)],
+ ['Non so se voglio continuare.',()=>go(8)]]);
+ if(d.phase===7)return page('Lasciami finire','Ti chiedo un po’ di tempo, non una prova d’amore. Decidere per paura di perderti ci farebbe stare peggio.',[
+ ['Hai ragione. Scusa, ti lascio respirare.',()=>wait(35)],['Allora salutiamoci.',()=>go(8)]]);
+ if(d.phase===1)return menu('Tempo per voi','Luca ti ha chiesto spazio. Passa ancora '+Math.ceil(d.wait)+' secondi in città. Puoi passeggiare, guidare o seguire le missioni. Ti scriverà lui. Nel frattempo le uscite romantiche sono sospese.',[['Torna in città',resume],['Parla di una separazione',()=>go(8)]]);
+ if(d.phase===2){
+ for(let m of love.inbox)if(m.from===3&&m.replaced)m.read=true;
+ save();
+ if(race>0)return menu('Luca ti aspetta','Completa la consegna e riapri il cellulare. L’incontro non scade.');
+ return phonePage('Luca','<div class="bio">'+badgeAvatar(3)+'</div><div class="bubble">'+(d.attempts?'Ci ho pensato ancora. Mi va di riprovarci, se riusciamo ad ascoltarci.':'Ti aspetto al Belvedere. Voglio capire se possiamo stare bene insieme, senza perderci.')+'</div>',[
+ ['Raggiungi Luca al Belvedere',()=>{travel(85,-1169);safe=8;go(3)},'inbox'],
+ ['Ho bisogno di altro tempo.',resume],['Preferisco chiudere qui.',()=>go(8)]
+ ],resume)
+ }
+ if(d.phase===3)return page('Le cose non dette',d.fight?'Quando ci siamo feriti ho sentito che per te vincere la discussione era più importante di capirmi. Cosa ti è rimasto di quella sera?':'Una parte di me vuole partire. L’altra pensa che se prendo quel treno perderò il mio ragazzo. Cosa faresti al mio posto?',shuffle([
+ [d.fight?'Ho alzato un muro. Mi dispiace. Vorrei sentire la tua versione fino in fondo.':'Non ti chiedo di restare. Voglio sapere cosa desideri per te.',()=>go(4)],
+ [d.fight?'Abbiamo sbagliato entrambi, basta parlarne.':'Se mi ami davvero rinunci a Roma.',refuse],
+ ['Ho paura di perderti, ma non voglio che la paura scelga per noi.',()=>go(4)]
+ ]),'shy',12);
+ if(d.phase===4)return page('Una promessa concreta','Mi sei mancato. Ma se domani abbiamo paura un’altra volta, cosa facciamo di diverso?',shuffle([
+ ['Diciamo «pausa» e concordiamo quando riprendere a parlare.',()=>{d.promise='Fare spazio alle parole';go(5)}],
+ ['Una sera alla settimana tutta nostra, anche se siamo lontani.',()=>{d.promise='Il nostro appuntamento fisso';go(5)}],
+ ['Ti compro qualunque cosa. Basta che torni con me.',refuse]
+ ]),'talk',12);
+ if(d.phase===9){
+ // Il ricordo è la risposta che Kewin ha dato davvero alla prima uscita riuscita.
+ const key=c.keepsake;
+ const memory=key?outings[key.n]:null;
+ const correct=key?memory[7+key.answer][0]:'Le due sedie in ultima fila.';
+ const alternatives=key?[memory[8-key.answer][0],outings[(key.n+1)%outings.length][7][0]]:['La colazione sul ponte.','Il ballo a luci spente.'];
+ const question=key?'Ti ricordi «'+memory[0]+'»? Ti ho chiesto «'+memory[6]+'» Mi è rimasta in testa la tua risposta. La ricordi?':'Torno sempre a quell’appuntamento che avevo immaginato quando ci siamo conosciuti. Che cosa avevo chiesto per noi?';
+ function remember(){d.recalled=true;go(10)}
+ function wrong(){go(11)}
+ return page('Una cosa solo nostra',question,shuffle([[correct,remember],[alternatives[0],wrong],[alternatives[1],wrong]]),'shy',12)
+ }
+ if(d.phase===11){
+ const key=c.keepsake,answer=key?outings[key.n][7+key.answer][0]:'Le due sedie in ultima fila.';
+ return page('Il diario di Kewin','Kewin sfoglia le note sul telefono. Una frase è sottolineata due volte. «'+answer+'»',[
+ ['Riprova a raccontarglielo.',()=>go(9)],['Mi serve un momento.',resume]
+ ],'quiet',12)
+ }
+ if(d.phase===10){
+ if(race>0)return menu('Un altro appuntamento','Finisci la consegna. Luca ti aspetterà.');
+ return page('Un secondo appuntamento','Mi sei mancato, ma voglio capire se riusciamo davvero a fare quello che ci siamo promessi. Ti va di incontrarci al bar, coi telefoni spenti?',[
+ ['Andiamo al bar. Oggi ci siamo solo noi.',()=>{travel(-119,482);safe=8;go(12)}],
+ ['Prima voglio prendermi un po’ di tempo.',resume]
+ ],'shy',12)
+ }
+ if(d.phase===12)return page('A telecamere spente',d.fight?'Eccoci di nuovo qui. Ho paura di litigare ancora. Che facciamo se stasera iniziamo ad alzare la voce?':'Ho accettato il lavoro a Roma. Avevo paura che avresti pensato che ho scelto il film al posto tuo. Come facciamo adesso?',shuffle([
+ [d.fight?'Ci fermiamo e fissiamo un momento per finire il discorso.':'Scegliamo la nostra prima serata in videochiamata. Io preparo la cena, tu scegli il film.',()=>go(5)],
+ [d.fight?'Non discutiamo mai più. Tieniti tutto dentro.':'Chiama la produzione. Se rinunci ti perdono.',refuse],
+ [d.fight?'Ci sediamo dalla stessa parte del tavolo e cominciamo ascoltandoci.':'Ti accompagno al treno e decidiamo quando vengo a trovarti.',()=>go(5)]
+ ]),'talk',2);
+ if(d.phase===5)return page('Ti scelgo ancora',d.promise+'. Questo mi sembra un inizio. Ho ancora paura, ma vorrei tornare a chiamarti il mio ragazzo. Anche tu lo vuoi?',[
+ ['Sì. Ricominciamo da qui, senza cancellare quello che è successo.',reunite],
+ ['Mi serve ancora tempo. Resto qui con te.',resume],
+ ['Ti voglio bene, ma voglio lasciarti.',()=>go(8)]
+ ],'hand',2);
+ if(d.phase===6)return page('Non sono pronto','Non riesco a tornare con te per paura, per un regalo o per mettere a tacere una discussione. Riproviamo dopo averci riflettuto.',[
+ ['Capisco. Aspetto che mi riscrivi.',()=>wait(18)],['Credo sia meglio lasciarci.',()=>go(8)]
+ ],'quiet',12);
+ return page('Siamo sicuri?','Vuoi davvero chiudere la nostra storia?'+(together(c)?' Dovremo riconsegnare le chiavi di casa.':''),[
+ ['Sì, lasciamoci.',endIt],['No, vorrei ancora provarci.',()=>go(d.back??0)]])
+}
 function propose(i){
  let g=love.guys[i];if(!g.kiss||g.trust<kissTrust||g.interest<kissInterest)return shortScene(i,'Ci serve tempo',[[null,'Prima vorrei ritrovare la fiducia. Rivediamoci senza fretta.','quiet']]);
  if(love.partner!==null&&love.partner!==i){love.pending={i,other:love.partner,type:'kiss',committed:true};return jealousy()}
  let other=love.guys.findIndex((v,j)=>j!==i&&v.flirt&&!v.open);
  if(other!==-1){love.pending={i,other,type:'kiss',committed:false};return jealousy()}
  datePanel(i,'Vuoi stare con me?',boyName(i),['Sì. Con te voglio anche le mattine alle quattro, i sacchi di farina e il primo caffè insieme.','Sì, Kewin. E quando la squadra chiederà chi sei, dirò il mio ragazzo.','Sì. Ma mi devi sopportare anche la domenica, quando Aurora russa fino a mezzogiorno.','Sì. E se domani salta la proiezione, per me resta comunque una serata da ricordare.'][i],'heart',[
- ['Sì, fidanzati. Solo noi due.',()=>{love.partner=i;g.ex=false;g.flirt=true;g.promise=false;g.open=false;save();sound('match');resume();toast('♥ Tu e '+boyName(i)+' siete fidanzati!')}],
+ ['Sì, fidanzati. Solo noi due.',()=>{love.partner=i;love.pair=null;couple();g.ex=false;g.flirt=true;g.promise=false;g.open=false;save();sound('match');resume();toast('♥ Fidanzati! Apri Incontri → Noi due')}],
  ['Ci voglio pensare ancora.',resume]
  ],'Una scelta a due')
 }
 function breakUp(){
  let i=love.partner;if(i===null)return phone();
- datePanel(i,'Parliamone',boyName(i),'Ti sento distante. Vuoi dirmi cosa sta succedendo?','quiet',[
+ if(love.draft||love.pending)return pairHub();
+ datePanel(i,'Parliamone',boyName(i),together(couple())?'Se ci lasciamo, riconsegniamo le chiavi. Le spese del trasloco non si recuperano. Vuoi davvero chiudere?':'Ti sento distante. Vuoi dirmi cosa sta succedendo?','quiet',[
  ['Voglio lasciarti. Preferisco essere sincero.',()=>{sideline(i);let g=love.guys[i];g.trust=2;g.interest=Math.min(55,g.interest);save();shortScene(i,'Ci salutiamo',[[null,'Ci vorrà tempo. Almeno adesso so che posso voltare pagina.','quiet']])}],
  ['Vorrei ritrovare il nostro equilibrio.',()=>extraTime(i)]
  ],'In coppia')
 }
 function extraTime(i){
+ if(love.draft||love.pending)return pairHub();
+ if(couple()?.issue)return pairTalk();
  let p=profiles[i];
  if(i===3&&stage===10)return playScene(10);
  datePanel(i,'Noi due',p.name,p.sweet,'heart',[
@@ -3160,6 +3692,7 @@ function drawAtlas(){
  btn('Traccia percorso',()=>{pin=active?null:s;resume()},'route');
  btn('Viaggio rapido con auto',()=>{travel(x,z);safe=7;toast(name)})
  }else btn('Consegna in corso · torna in strada',resume);
+ if(together(love.pair)&&race<=0)btn('⌂ Casa nostra · '+homeLabel(love.pair),()=>{resume();goHome()});
  if(story)btn('<span>★　'+(stage+1)+' / 10　'+story[1]+'</span><small>'+story[2]+'</small>',()=>{selected=story[0];zoomed=false;drawAtlas()},'chapter');
  let list=document.createElement('div');list.id='locations';$('details').append(list);
  for(let i of [8,4,5,3,7,0,2,1,6]){
@@ -3248,6 +3781,8 @@ $('mapbox').onclick=()=>{if(mode==='game')atlas()};
 
 function interaction(){
  if(driving||blow)return;
+ const pair=couple();
+ if(together(pair)&&dist(hero.p,houses[pair.home][1],houses[pair.home][2])<2.8)return {name:'Casa nostra',fn:atHome};
  let near=boys.find(a=>a!==luca&&nearby(hero.p,a.p)<2.7&&dist(hero.p,storyStop()[1],storyStop()[2])>4);
  if(near)return {name:near.name,fn:()=>profile(near.boy)};
  let choices=[],s=storyStop();
@@ -3329,7 +3864,7 @@ function step(dt){
  a.p.x+=(a.p.x-b.p.x)*(1.38/d-1);a.p.z+=(a.p.z-b.p.z)*(1.38/d-1)
  }}
  }
- if(stage===chapters.length&&love.partner!==null&&a===boys[love.partner]){
+ if(stage===chapters.length&&love.partner!==null&&!onBreak()&&a===boys[love.partner]){
  a.g.visible=!driving;a.g.children.at(-1).rotation.y=yaw-a.angle;
  if(!driving){let d=nearby(a.p,p);if(d>9){a.p.copy(p);a.p.z+=1.3}a.angle=Math.atan2(p.x-a.p.x,p.z-a.p.z);if(d>2)move(a,7*Math.sin(a.angle),7*Math.cos(a.angle),dt);pose(a,d>2)}
  }else npc(a,dt)
@@ -3367,11 +3902,14 @@ function map(){
  for(let a of people)if(a.host===undefined&&a.boy===undefined)dot(a.p.x,a.p.z,a.role==='girl'?'#ff4775':scan>0?a.role==='true'?'#23ff84':'#999':'#fff',6);
  stops.forEach(([n,x,z,c],i)=>dot(x,z,'#'+c.toString(16).padStart(6,'0'),16,icons[i]));
  for(let a of boys)dot(a.p.x,a.p.z,profiles[a.boy].color,13,'♥');
+ if(together(love.pair)){let [,hx,hz]=houses[love.pair.home];dot(hx,hz,'#65ffe3',16,'⌂')}
  dot(car.p.x,car.p.z,'#37dffe',12,'◆',true);
  let [,,x,z]=target();if(stage<chapters.length||pin||race>0)dot(x,z,'#ffec41',17,'!',true);
  ctx.fillStyle='white';ctx.fillText('N',192,17);ctx.translate(192,192);ctx.rotate(-yaw);ctx.beginPath();ctx.moveTo(0,-18);ctx.lineTo(13,14);ctx.lineTo(0,8);ctx.lineTo(-13,14);ctx.closePath();ctx.fill();ctx.stroke()
 }
 function ui(){
+ refreshDoor();
+ if(doorMarker){doorMarker.children[1].position.y=2.1+.2*Math.sin(elapsed*3);doorMarker.rotation.y=yaw}
  let p=hero.p,[title,text,x,z]=target(),d=dist(p,x,z);
  const pts=route(x,z),guide=pts.find(q=>nearby(q,p)>(driving?20:9))||pts.at(-1);
  let bearing=Math.atan2(guide.x-p.x,p.z-guide.z)+yaw;

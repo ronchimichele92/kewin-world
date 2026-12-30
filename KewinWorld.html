@@ -323,6 +323,90 @@ article button{display:block;margin:20px auto 10px;font-size:21px}
 #info .mobile .pane .addr{border:1px solid #6be4da75;color:#8ef6e8}
 #info .mobile .album{font-size:14px;margin:12px 0;padding-left:14px;border-left:3px solid #ff7fae}
 #date .meters{gap:4px;flex-wrap:wrap}
+/* Camerino condiviso da Slay Store e Diva Hair */
+#modal article:has(#fitting){position:relative;width:min(812px,96vw);padding:17px 19px 19px;background:linear-gradient(145deg,#351851,#170d30 78%);border:1px solid #bd8bff;overflow:auto;box-shadow:0 12px 40px #100521a6}
+#modal article:has(#fitting) h2{text-align:left;font:italic 950 27px/1.1 'Segoe UI';margin:0 0 15px 3px}
+#modal article:has(#fitting) #resume{position:absolute;right:13px;top:11px;width:36px;height:36px;display:grid;place-items:center;margin:0;padding:0;border:1px solid #ffffff50;box-shadow:none;background:#ffffff14;font:400 25px/1 'Segoe UI';color:white}
+#fitting{display:grid;grid-template-columns:40% 1fr;gap:15px;line-height:1.25;font-size:14px}
+#info #fitting button{margin:0;font:700 14px/1.25 'Segoe UI';text-align:center;transition:background .15s,transform .15s}
+#info #fitting button:hover{scale:1;filter:brightness(1.13)}
+#info #fitting button:focus-visible{outline:2px solid #64ffde;outline-offset:1px}
+#fitting .balance{position:absolute;right:63px;top:19px;color:#ffe77f;font-size:16px}
+#studio{position:relative;overflow:hidden;border-radius:20px;border:1px solid #ffbcfa59;min-height:360px;background:radial-gradient(ellipse at 50% 32%,#ffb797 0,#e260a9 30%,#843eb8 67%,#391a70 98%)}
+#studio:before{content:'';position:absolute;inset:10% 12% 9%;border:2px solid #fff9;border-bottom:none;border-radius:140px 140px 0 0;box-shadow:0 0 14px #fc93f9,inset 0 0 12px #fff4}
+#studio:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 22px 41px,#fffc 0 1px,transparent 2px) 0 0/76px 97px,radial-gradient(circle at 50px 52px,#fff9 0 1px,transparent 2px) 0 0/113px 65px;pointer-events:none;mask-image:linear-gradient(90deg,black,transparent 40% 60%,black)}
+#modal #studio #mirror{position:absolute;inset:0;cursor:grab;width:100%;height:100%;touch-action:none;display:block}
+#studio #mirror:active{cursor:grabbing}
+#studio .flag{position:absolute;top:10px;left:11px;font-size:10px;font-weight:900;color:#fff4fe;background:#291541be;letter-spacing:1.2px;border-radius:20px;padding:6px 10px;pointer-events:none}
+#info #studio .turnLook{width:37px;height:37px;background:#1f0a43ad;border:1px solid #fff8;border-radius:50%;padding:0;position:absolute;top:48%;font-size:23px}
+#turnL{left:10px}#turnR{right:10px}
+#info #studio #zoomLook{position:absolute;right:10px;top:9px;font-size:12px;width:auto;padding:5px 10px;border-radius:20px;background:#210e44ae}
+#info #studio #compareLook{position:absolute;bottom:10px;width:fit-content;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;padding:7px 12px;background:#210f41d9;border:1px solid #ffe6ff88}
+#studio .flag:before{content:'●';color:#6afde0;margin-right:5px}
+#rack{display:flex;flex-direction:column;gap:10px;min-width:0}
+#lookStats{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;background:#120a28a6;border:1px solid #ffffff1a;border-radius:15px;padding:11px 13px;gap:7px 12px}
+#lookStats b{font-size:16px;color:#ffe5ef}
+#lookStats em{font-size:12px;color:#71fcdc;font-style:normal}
+#lookStats span{font-size:13px}
+#lookStats .lookbar{width:100%;border-radius:8px;display:flex;background:#ffffff20;height:8px;overflow:hidden}
+.lookbar i{background:#ff4a99;transition:width .18s}
+.lookbar i+i{background:#65f4cd}
+#lookList{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#info #lookList .garment{min-width:0;display:grid;grid-template-columns:34px 1fr;gap:2px 9px;align-items:center;align-content:center;text-align:left;background:#ffffff0b;border:1px solid #b284dd66;padding:9px 10px;min-height:62px}
+#lookList svg{width:34px;grid-row:span 2;display:block}
+#info #lookList .garment:hover{background:#562e78}
+#info #lookList .garment[aria-pressed=true]{background:#793274;border-color:#ff9bd0;box-shadow:inset 0 0 0 1px #ff9bd0}
+#info #lookList small{font-size:12px;font-weight:600;line-height:1.22;color:#e3cafa}
+#info #lookList .owned{color:#8dfbdc}
+#lookList .boost{color:#ffe28d}
+#lookNote{font-size:13px;min-height:33px;color:#ecd9ff;display:flex;align-items:center}
+#lookNote b{color:#6dfada}
+#info #fitting #applyLook{padding:12px 8px;font-size:16px;border:1px solid #fff096;background:linear-gradient(#ffed7f,#ffc742);color:#2c113e;box-shadow:0 3px #a6523a}
+#info #fitting #applyLook:disabled{background:#53326a;border-color:#744788;box-shadow:none;color:#f5dcff;opacity:.88}
+#boosters{display:flex;gap:7px;align-items:stretch}
+#info #boosters button{font-size:12px;padding:8px 4px;background:#32195a;color:#ecdeff}
+#info #boosters small{font-size:11px}
+@media(max-width:680px) and (orientation:portrait),(max-width:560px){
+ #modal article:has(#fitting){padding:12px;width:min(96vw,490px);border-radius:21px}
+ #modal article:has(#fitting) h2{font-size:22px;margin-bottom:12px}
+ #modal article:has(#fitting) #resume{top:7px;right:11px;width:31px;height:31px}
+ #fitting .balance{top:15px;right:53px;font-size:14px}
+ #fitting{grid-template-columns:1fr;gap:9px}
+ #studio{min-height:0;height:clamp(163px,31dvh,310px);border-radius:15px}
+ #studio:before{inset:4% 19% 6%}
+ #info #studio #compareLook{left:8px;bottom:8px;transform:none;padding:6px 8px;font-size:11px}
+ #info #studio #zoomLook{font-size:11px}
+ #studio .flag{letter-spacing:.5px;font-size:9px}
+ #lookList{gap:5px}
+ #rack{gap:7px}
+ #lookStats{gap:4px;padding:7px 10px}
+ #lookStats b{font-size:14px}
+ #lookStats em,#lookStats span{font-size:12px}
+ #info #lookList .garment{min-height:51px;grid-template-columns:24px 1fr;padding:6px;gap:2px 4px;font-size:12px}
+ #lookList svg{width:24px}
+ #info #lookList small{font-size:11px}
+ #lookNote{font-size:12px;min-height:29px}
+ #info #fitting #applyLook{font-size:14px;padding:10px 6px}
+}
+@media(max-height:720px) and (orientation:portrait){
+ #studio{height:25dvh;min-height:145px}
+ #info #lookList .garment{min-height:44px;padding:4px 5px}
+ #info #boosters button{padding:5px 2px}
+ #info #fitting #applyLook{padding:7px}
+}
+@media(max-height:540px) and (min-width:561px){
+ #modal article:has(#fitting){padding:10px 14px}
+ #modal article:has(#fitting) h2{font-size:20px;margin-bottom:8px}
+ #modal article:has(#fitting) #resume{top:5px;width:29px;height:29px}
+ #fitting .balance{top:10px}
+ #studio{position:sticky;top:0;min-height:0;height:74dvh}
+ #fitting{grid-template-columns:32% 1fr}
+ #rack{gap:6px}
+ #info #lookList .garment{min-height:43px;padding:4px 8px;font-size:13px}
+ #lookStats{padding:6px 9px;gap:3px}
+ #lookNote{min-height:18px}
+ #info #fitting #applyLook{padding:8px}
+}
 </style>
 <canvas id="view"></canvas>
 <div id="hud" hidden>
@@ -516,6 +600,7 @@ function actor(role,x,z,index=0){
  for(let i of [-1,1])box(body,girl?pink:navy,i*.049,1.602,.386,.113,.028,.034).rotation.z=i*.25;
  contact(g,1.62,1.05);
  if(player||king){
+ const firstTuft=body.children.length;
  orb(body,navy,0,2.08,-.05,.99,.61,.94);
  orb(body,0x211730,0,1.936,-.178,.903,.731,.708);
  for(let j=-2;j<3;j++){
@@ -523,6 +608,7 @@ function actor(role,x,z,index=0){
  tuft.rotation.z=-.42
  }
  for(let i=-1;i<2;i++)orb(body,navy,i*.22,2.21+i*.05,.2,.55,.44,.53).rotation.z=.4;
+ for(let o of body.children.slice(firstTuft))o.userData.tuft=true;
  box(body,white,0,1.08,.27,.26,.6,.055);
  ring(body,gold,0,1.42,0,.56).rotation.x=1.1;
  heart(body,0x65164e,0,1.064,-.311,.439);
@@ -530,7 +616,7 @@ function actor(role,x,z,index=0){
  for(let i of [-1,1]){
  let hoop=mesh(body,'ring',gold,i*.45,1.635,.045,.147,.19,.14);hoop.rotation.y=i*.32;
  for(let j=0;j<3;j++)box(body,gold,i*(.255-j*.019),1.153-j*.059,-.316,.171-j*.024,.033,.03).rotation.z=i*.41;
- for(let j=0;j<3;j++)orb(body,0x362454,i*(.13+j*.092),2.182+j*.028,-.269,.284,.255,.27);
+ for(let j=0;j<3;j++)orb(body,0x362454,i*(.13+j*.092),2.182+j*.028,-.269,.284,.255,.27).userData.tuft=true;
  }
  box(body,gold,0,1.82,.464,.092,.03,.025);
  tube(body,navy,0,1.369,0,.72,.093,.54).material=surfaces.stripe;
@@ -636,7 +722,12 @@ function newLove(){
 }
 let love=newLove();
 const boyName=i=>profiles[i].name;
-function gainHP(n){let before=hp;hp=Math.min(100,Math.max(0,hp+n));return hp-before}
+// hp è il saldo di gioco. Il look si somma solo durante l'uso, senza modificare il saldo.
+function gainHP(n){let before=gayValue();hp=Math.min(100,Math.max(0,hp+n));return gayValue()-before}
+function displayMeter(){
+ const value=gayValue();
+ $('hp').textContent=value+'%';$('fill').style.width=value+'%';$('score').textContent=cash+' €'
+}
 function createBoys(){
  for(let [i,p] of profiles.entries()){
  let a=i===3?luca:citizen('true',p.x,p.z,p.look,p.name);
@@ -673,9 +764,11 @@ function save(){
 function restore(){
  try{
  let data=JSON.parse(localStorage.getItem(saveKey));if(!data)return;
- if(data.story===2){stage=data.stage;memories=data.memories||{};restoreRomance(data)}cash=data.cash;match=data.match;hp=data.hp;owned=data.owned;wear=data.wear;hair=data.hair;
+ if(data.story===2){stage=data.stage;memories=data.memories||{};restoreRomance(data)}cash=data.cash;match=data.match;hp=data.hp;owned=data.owned;wear=data.wear||[];hair=data.hair||0;
+ // I primi salvataggi del salone usavano valori booleani per il trucco e gli occhiali.
+ wear=wear.slice(0,4).map((v,k)=>v===true&&k>0?k+2:Number.isInteger(v)&&v>=0&&v<6&&Math.max(0,v-2)===k?v:null);
  closet=new Set(data.looks);styleOwned=new Set(data.styles);data.tuning.forEach((v,i)=>tuning[i]=v);
- dress();hairstyle();spawnCar(data.vehicle,3,4);
+ dress();spawnCar(data.vehicle,3,4);
  syncStory();
  toast('Bentornato! Progressi ripristinati.')
  }catch{}
@@ -727,7 +820,7 @@ function init(){
  light.shadow.camera.updateProjectionMatrix();
  let rim=new T.DirectionalLight(0xff9beb,.8);rim.position.set(6,4,-10);scene.add(rim);
  people=[];pops=[];effects=[];elapsed=match=cd=fanCD=shield=speed=safe=scan=slow=0;hp=0;
- city();kiosks();photoTrail();hero=actor('hero',-10.6,4.7);yaw=-1.24;hero.angle=PI+yaw;
+ city();kiosks();photoTrail();hero=actor('hero',-10.6,4.7);baseBody=hero.body.clone();yaw=-1.24;hero.angle=PI+yaw;
  goalRing=ring(world,gold,0,.2,0,3.1);goalRing.visible=false;
  spawnCar(0,3,4);population();createBoys();
  for(let i=0;i<26;i++)traffic.push({g:model(i%3),z:i*lane.length/26,dir:i%2?1:-1});
@@ -1061,7 +1154,7 @@ function npc(a,dt){
  if(a.stun)v=0;
  move(a,v*Math.sin(a.angle),v*Math.cos(a.angle),dt);pose(a,!!v);a.done=Math.max(0,a.done-dt);
  if(chase&&!a.stun&&d<.95){damage(a.p,'Quando ti sposi?!',15)}
- if(!girl&&!a.fixed&&hp>=80&&d<3&&elapsed>(a.admire||8)&&!driving){a.admire=elapsed+36;say(a.p,'Che stile!')}
+ if(!girl&&!a.fixed&&gayValue()>=80&&d<3&&elapsed>(a.admire||8)&&!driving){a.admire=elapsed+36;say(a.p,'Che stile!')}
 }
 // Colpo ravvicinato caricaturale, applicato solo al tentativo esplicito di flirt.
 let blow=null;
@@ -1649,6 +1742,7 @@ function setupDuo(name,mood,id,dateBoy=null,preview=null){
  if(obj.position.y===1.05||obj.position.y===1.06)obj.visible=false
  }}
  if(mood==='kiss'&&p===hero){
+ body.traverse(o=>{if(o.userData.specs)o.visible=false});
  for(let obj of body.children)if(obj.position.y>1.8&&obj.position.y<1.88)obj.visible=false;
  for(let j of [-1,1])box(body,navy,j*.16,1.79,.402,.138,.025,.02).rotation.z=.17*j
  }
@@ -2400,7 +2494,7 @@ function phoneDates(){
  options.push([badgeAvatar(i)+'<span class="meta">'+p.name+'<small>Interesse '+g.interest+'%　·　Fiducia '+g.trust+'/5</small><progress max="100" value="'+g.interest+'"></progress><small>Appuntamenti　'+g.dates+(g.kiss?'　♥ Bacio':'')+'</small></span>',()=>profile(i,phoneDates),'contact'])
  });
  if(!love.guys.some(g=>g.met))options.push(['Apri la rubrica',phoneContacts,'inbox']);
- let intro='<div class="sub"><span>'+(love.partner===null?'Single':onBreak()?'In pausa con Luca':'♥ Con '+boyName(love.partner))+'</span><span>Gayometro '+hp+'%</span></div>';
+ let intro='<div class="sub"><span>'+(love.partner===null?'Single':onBreak()?'In pausa con Luca':'♥ Con '+boyName(love.partner))+'</span><span>Gayometro '+gayValue()+'%</span></div>';
  if(!love.guys.some(g=>g.met))intro+='<div class="bio">'+badgeAvatar(4)+'<p>Chi ti ha fatto girare la testa, Kewin? Scambiatevi i numeri per fissare il primo appuntamento.</p></div>';
  phonePage('Incontri',intro,options,phone)
 }
@@ -2600,13 +2694,21 @@ function renderDate(){
  if(onBreak())return pauseScene();
  let d=love.draft;if(!d)return phone();
  let i=d.i,g=love.guys[i],p=profiles[i],row=d.script[d.n];
+ // Una sola possibilità per serata, sulla prima risposta positiva o neutra.
+ // Il sorteggio e il risultato restano nella bozza anche dopo una ricarica.
+ d.chance??=hitChance();d.roll??=rand()*100;
  if(row?.place)d.outing=true;
  if(!row)return dateEnd();
  const next=()=>{d.n++;renderDate()};
  let opts=row.answers?row.answers.map(a=>[a.text,()=>{
  let rank=a.rank;
  if(row.kind==='Ricordi'&&rank!==0)rank=2;
- let pts=[11,5,-4][rank],before=g.interest;
+ let pts=[11,5,-4][rank],before=g.interest,extra=0;
+ if(rank<2&&!d.triedSpark&&g.interest<100){
+ d.triedSpark=true;
+ if(d.roll<d.chance)extra=Math.max(0,Math.min(6,100-before-pts));
+ pts+=extra
+ }
  g.interest=Math.min(100,Math.max(0,g.interest+pts));
  g.trust=Math.max(0,Math.min(5,g.trust+(rank===0?1:rank===2?-1:0)));
  if(!rank)d.good++;if(rank===2)d.stumbled=true;
@@ -2615,10 +2717,10 @@ function renderDate(){
  const answers=shuffle([0,1,2]).map(j=>({text:pairs[j][0],reply:pairs[j][1],rank:[[0,1,2],[1,0,2],[2,1,0],[1,0,2]][i][j]}));
  d.script.splice(d.n+1,0,{name:p.name,text:opening,mood:'shy',place:title},{name:p.name,text:ask,answers,kind:'Solo noi',place:title})
  }
- d.script.splice(d.n+1,0,{name:p.name,text:a.reply,mood:row.place&&i===2&&!rank?'dance':['heart','talk','quiet'][rank],delta:g.interest-before,place:row.place});
- if(rank===0)sound('item');next()
+ d.script.splice(d.n+1,0,{name:p.name,text:a.reply,mood:row.place&&i===2&&!rank?'dance':extra?'heart':['heart','talk','quiet'][rank],extra,delta:g.interest-before,place:row.place});
+ if(rank===0||extra)sound('item');next()
  }]):[['Continua  →',next]];
- datePanel(i,row.place||d.tag,row.name,row.text,row.mood||'talk',opts,row.kind||('Appuntamento '+(g.dates+1)),row.delta!=null?(row.delta>0?'+':'')+row.delta+' interesse':'')
+ datePanel(i,row.place||d.tag,row.name,row.text,row.mood||'talk',opts,row.kind||('Appuntamento '+(g.dates+1)),row.delta!=null?(row.delta>0?'+':'')+row.delta+' interesse'+(row.extra?' · ♥ Bonus +'+row.extra+' incluso':''):!d.triedSpark&&g.interest<100?'Fare colpo '+d.chance+'%':'')
 }
 function dateEnd(){
  const d=love.draft,i=d.i,p=profiles[i],g=love.guys[i];
@@ -3248,6 +3350,7 @@ function touchHUD(q){
 }
 let actions=[],closing;
 function menu(title,html,options=[],label='CHIUDI',close=null){
+ if(fitting)closeFitting();
  if(mode!=='dialog')previous=mode;
  mode='dialog';clearKeys();$('modal').hidden=false;$('title').textContent=title;
  $('info').innerHTML=html;actions=[];closing=close;
@@ -3258,35 +3361,200 @@ function resume(){if(mode!=='dialog')return;$('modal').hidden=true;mode=previous
 $('resume').onclick=resume;
 const outfits=[['Pelliccia sintetica',130,12],['Giacca glitter',90,9],['Canotta neon',55,6],['Occhiali da diva',70,7],['Rossetto e blush',45,5],['Cappello fashion',80,8]];
 let closet=new Set();
-function dress(){
- if(hero.look)hero.body.remove(hero.look);
- if(!hero.original){hero.original=[];hero.body.traverse(o=>{if(o.isMesh)hero.original.push([o,o.material])})}
- let g=hero.look=group(hero.body);
- for(let [m,base] of hero.original){
+function dress(target=hero,items=wear,style=hair){
+ if(target.look)target.body.remove(target.look);
+ if(!target.original){target.original=[];target.body.traverse(o=>{if(o.isMesh)target.original.push([o,o.material])})}
+ let g=target.look=group(target.body);
+ for(let [m,base] of target.original){
  m.material=base;
- if(base===surfaces.rose&&wear[0]!=null)m.material=[surfaces.cream,surfaces.violet,surfaces.aqua][wear[0]];
- if(wear[0]===2&&m.parent!==hero.body&&base===surfaces.rose)m.material=paint(0xffb888)
+ if(m.userData.tuft){
+ if(!items[3]&&style===2)m.material=paint(m.position.y>2.16?0xffd35d:0xe6972f);
+ if(!items[3]&&style===3)m.material=paint(0x7538b6);
+ m.visible=!(items[3]&&m.position.y>2.12)
+ }
+ if(base===surfaces.rose&&items[0]!=null)m.material=[surfaces.cream,surfaces.violet,surfaces.aqua][items[0]];
+ if(items[0]===2&&m.parent!==target.body&&base===surfaces.rose)m.material=paint(0xffb888)
  }
  for(let i of [-1,1]){
- if(wear[0]===0)for(let j=0;j<4;j++)orb(g,0xffe6f4,i*.31,1.42-j*.12,.16,.35,.32,.32);
- if(wear[1]){box(g,0x8a0760,i*.21,1.83,.45,.43,.27,.08);box(g,gold,i*.38,1.94,.5,.18,.046,.09).rotation.z=i*.49}
- if(wear[2])orb(g,0xff4883,i*.24,1.68,.34,.2,.11,.086)
+ if(items[0]===0)for(let j=0;j<4;j++)orb(g,0xffe6f4,i*.31,1.42-j*.12,.16,.35,.32,.32);
+ if(items[1]){
+ const specs=group(g,i*.216,1.824,.467);specs.userData.specs=true;specs.rotation.z=i*.15;
+ box(specs,0xe83793,0,0,0,.411,.27,.05);
+ box(specs,navy,0,0,.031,.363,.217,.022).material=surfaces.lens;
+ box(specs,gold,i*.164,.121,.04,.16,.038,.045).rotation.z=i*.34;
+ for(let j=0;j<3;j++)orb(specs,0xffeda8,i*(.068+j*.049),.115,.059,.03,.03,.03,false);
+ box(specs,gold,-i*.214,.04,.037,.075,.033,.02)
  }
- if(wear[0]===1)for(let i=0;i<24;i++)box(g,gold,random()*.5-.25,random()*.44+.86,-.316,.045,.045,.04,false);
- if(wear[2])orb(g,0xe91256,0,1.61,.401,.23,.087,.07);
- if(wear[3]){tube(g,navy,0,2.36,0,1.38,.092,1.38);tube(g,pink,0,2.51,0,.86,.35,.86);tube(g,gold,0,2.42,0,.87,.07,.87)}
+ if(items[2])orb(g,0xff4883,i*.24,1.68,.34,.2,.11,.086)
+ }
+ // I dettagli decorativi hanno posizioni fisse, identiche sul modello e nel camerino.
+ if(items[0]===1){
+ for(let i=0;i<24;i++)box(g,gold,.24*Math.sin(i*37),.87+.42*(i%7)/6,-.316,.045,.045,.04,false);
+ for(let side of [-1,1])for(let n=0;n<5;n++)box(g,gold,side*(.14+.025*n),.87+.108*n,.264,.04,.04,.035,false).rotation.z=.76
+ }
+ if(items[2])orb(g,0xe91256,0,1.61,.401,.23,.087,.07);
+ if(items[3]){tube(g,navy,0,2.36,0,1.38,.092,1.38);tube(g,pink,0,2.51,0,.86,.35,.86);tube(g,gold,0,2.42,0,.87,.07,.87)}
+ hairstyle(target,items[3]===5?0:style)
 }
-const charm=()=>[...closet].reduce((n,i)=>n+outfits[i][2],0)+(perfume>0?16:0);
+// Uno slot per il busto, uno per gli occhiali, uno per il trucco e uno per il cappello.
+const stylePoints=[6,5,3,4,3,4];
+const hairNames=['Ciuffo naturale','Cresta rosa','Chignon biondo','Ricci viola'];
+const activeBonus=(items=wear,style=hair)=>items.reduce((sum,id)=>sum+(stylePoints[id]||0),0)+(style&&items[3]!==5?2:0);
+const gayValue=(items=wear,style=hair)=>Math.min(100,Math.round(hp)+activeBonus(items,style));
+const hitChance=(value=gayValue())=>Math.round(10+.7*value);
+const charm=(items=wear)=>items.reduce((n,id)=>n+(outfits[id]?.[2]||0),0)+(perfume>0?16:0);
+
+let baseBody,fitting=null;
+const swatches=['#fee2ec','#bd7bff','#22f0e2','#f467a6','#ff668b','#fca1eb','#55417a','#ff4eae','#ffdd8e','#be6cff'];
+const garmentArt=[
+ '<path fill="currentColor" d="M7 10L15 5H25L33 10L38 30L30 32L28 22V36H12V22L10 32L2 30Z"/><path d="M14 5L20 20L26 5M20 20V35" stroke="#ab6889" fill="none" stroke-width="2.6"/><path stroke="white" stroke-width="6" stroke-dasharray="2 4" stroke-linecap="round" d="M13 6L20 20L27 6"/>',
+ '<path fill="currentColor" d="M5 10L14 5L20 15L26 5L35 10L38 31L31 32L28 18L29 36H11L12 18L9 32L2 31Z"/><path fill="#ffe090" d="M13 5L20 16L27 5L29 10L20 22L11 10ZM27 20L28 24L33 25L28 26L27 31L26 26L22 25L26 24Z"/>',
+ '<path fill="currentColor" d="M11 4H16Q20 18 24 4H29Q27 14 33 16L31 36H9L7 16Q13 14 11 4Z"/><path fill="#fdfaff" d="M20 29C4 18 17 14 20 20C23 14 36 18 20 29"/>',
+ '<path d="M2 14L18 16L20 18L22 16L38 14L34 26Q25 32 21 20H19Q15 32 6 26Z" fill="#401941" stroke="currentColor" stroke-width="2.5"/><path stroke="white" stroke-width="2" d="M8 22L12 18M26 23L31 18"/>',
+ '<path fill="currentColor" d="M14 21V10L24 3V21Z"/><path fill="#ffdb85" d="M11 16H27V31H11Z"/><path fill="#c669df" d="M10 23H28V37H10Z"/>',
+ '<ellipse cx="20" cy="27" rx="19" ry="6" fill="currentColor"/><path d="M8 26L11 8Q20 4 29 8L32 26Z" fill="#ab40ba"/><path stroke="#ffdb62" stroke-width="4" d="M9 21Q20 24 31 21"/>'
+];
+function lookIcon(id){
+ const art=garmentArt[id]||'<path fill="currentColor" d="M6 22Q3 3 19 6Q36 3 35 23L31 31L29 17Q18 19 13 13L9 31Z"/><path fill="white" d="M30 2L32 8L38 10L32 12L30 18L28 12L22 10L28 8Z"/>';
+ return '<svg viewBox="0 0 40 40" style="color:'+swatches[id]+'" aria-hidden="true">'+art+'</svg>'
+}
+
+
+// Il camerino lavora su una copia pulita del modello. Il salvataggio vede solo il look confermato.
+function fittingRoom(salon){
+ const markup=`<section id="fitting">
+ <div class="balance" id="funds"></div>
+ <div id="studio"><canvas id="mirror" aria-label="Anteprima 3D di Kewin. Trascina per ruotare."></canvas>
+ <span class="flag" id="lookFlag"></span>
+ <button id="zoomLook"></button>
+ <button id="turnL" class="turnLook" aria-label="Ruota a sinistra">‹</button>
+ <button id="turnR" class="turnLook" aria-label="Ruota a destra">›</button>
+ <button id="compareLook">Look attuale</button></div>
+ <div id="rack"><div id="lookStats"></div><div id="lookList"></div>
+ <div id="lookNote" aria-live="polite"></div><button id="applyLook"></button>
+ ${salon?'':'<div id="boosters"><button id="iced">Iced Coffee · 20 €<small>Velocità doppia · 20 s</small></button><button id="spray">Profumo · 35 €<small>Fascino +16 · 90 s</small></button></div>'}
+ </div></section>`;
+ menu(salon?'Diva Hair':'Slay Store',markup,[],'×',closeFitting);
+ $('resume').title='Esci dal camerino';
+ ensureTheatre();
+ const room=new T.Scene(),eye=new T.OrthographicCamera(-1,1,1,-1,.1,30);
+ const front=new T.DirectionalLight(0xfff0d7,2.25),edge=new T.DirectionalLight(0xff9ad5,2.6);
+ front.position.set(-2,4,5);edge.position.set(3,3,-4);
+ room.add(new T.HemisphereLight(0xfffaff,0xffdbff,1.67),front,edge);
+ const actor={body:baseBody.clone()};
+ actor.body.children[hero.body.children.indexOf(hero.arms[1])].children.at(-1).visible=false;
+ room.add(actor.body);
+ tube(room,0x542a87,0,-.065,0,1.79,.138,1.79);
+ tube(room,0xa662d9,0,.002,0,1.76,.024,1.76);
+ ring(room,0x82ffea,0,.018,0,1.65);
+ ring(room,0xffd26d,0,-.09,0,1.8);
+ const f=fitting={room,eye,actor,salon,angle:-.22,selected:null,compare:false,focus:salon,last:0,drag:null};
+ for(let id of salon?[6,7,8,9,4,3]:[0,1,2,3,4,5]){
+ const b=document.createElement('button');b.className='garment';b.dataset.item=id;
+ b.onclick=()=>{f.compare=false;f.selected=f.selected===id?null:id;f.focus=f.selected===null?salon:id>=3;refreshFitting()};
+ $('lookList').append(b)
+ }
+ const mirror=$('mirror');
+ mirror.onpointerdown=e=>{if(f.drag)return;f.drag={id:e.pointerId,x:e.clientX};mirror.setPointerCapture(e.pointerId)};
+ mirror.onpointermove=e=>{if(f.drag?.id!==e.pointerId)return;f.angle+=(e.clientX-f.drag.x)*.018;f.drag.x=e.clientX;f.last=0};
+ mirror.onlostpointercapture=mirror.onpointercancel=mirror.onpointerup=e=>{if(f.drag?.id===e.pointerId)f.drag=null};
+ $('turnL').onclick=()=>{f.angle-=Math.PI/4;f.last=0};
+ $('turnR').onclick=()=>{f.angle+=Math.PI/4;f.last=0};
+ $('zoomLook').onclick=()=>{f.focus=!f.focus;refreshFitting()};
+ $('compareLook').onclick=()=>{f.compare=!f.compare;refreshFitting()};
+ $('applyLook').onclick=confirmLook;
+ if(!salon){
+ $('iced').onclick=()=>purchase(20,()=>{speed=20;save();resume()});
+ $('spray').onclick=()=>purchase(35,()=>{perfume=90;save();resume()})
+ }
+ refreshFitting()
+}
+function closeFitting(){
+ if(!fitting)return;
+ fitting=null;
+ // Ripristina la risoluzione usata dai dialoghi e dalle foto del cellulare.
+ theatre.renderer.setSize(930,342,false)
+}
+function itemInfo(id){
+ const cut=id>=6,key=cut?id-6:id,slot=Math.max(0,id-2);
+ const owned=cut?styleOwned.has(key):closet.has(key),on=cut?key===hair&&!wear[3]:wear[slot]===key;
+ const name=cut?hairNames[key]:outfits[key][0],price=owned?0:cut?65:outfits[key][1];
+ return {cut,key,slot,owned,on,name,price,points:cut?(key===0?0:2):stylePoints[id]}
+}
+function tryLook(info){
+ const items=wear.slice();let style=hair;
+ if(info){
+ if(info.cut){style=info.key;items[3]=null}
+ else items[info.slot]=info.on?null:info.key
+ }
+ return {items,style}
+}
+function refreshFitting(receipt=''){
+ const f=fitting,info=f.selected===null?null:itemInfo(f.selected);
+ const now=!info||f.compare,{items,style}=tryLook(now?null:info);
+ dress(f.actor,items,style);f.last=0;
+ const base=gayValue(),value=gayValue(items,style),boost=activeBonus(items,style);
+ $('lookFlag').textContent=now?'IN USO':'IN PROVA';
+ $('compareLook').hidden=!info;
+ $('compareLook').textContent=f.compare?'Vedi la prova':'Look attuale';
+ $('zoomLook').textContent=f.focus?'Figura intera':'Primo piano';
+ $('funds').textContent=cash+' €';
+ $('lookStats').innerHTML='<b>Gayometro '+(value!==base?base+'% → ':'')+value+'%</b><em>Look +'+boost+'</em><div class="lookbar"><i style="width:'+hp+'%"></i><i style="width:'+Math.min(100-hp,boost)+'%"></i></div><span>Fascino +'+charm(items)+'</span><span>Fare colpo　'+hitChance(value)+'%</span>';
+ for(const b of $('lookList').children){
+ const id=+b.dataset.item,j=itemInfo(id);
+ b.setAttribute('aria-pressed',String(f.selected===id));
+ b.innerHTML=lookIcon(id)+'<span>'+j.name+'</span><small><span class="'+(j.owned?'owned':'')+'">'+(j.on?'In uso':j.owned?'Tuo':j.price+' €')+'</span> · <span class="boost">+'+j.points+'%</span></small>'
+ }
+ if(!f.salon){$('iced').disabled=cash<20;$('spray').disabled=cash<35}
+ const btn=$('applyLook'),note=$('lookNote');
+ btn.disabled=now||info.price>cash||info.cut&&info.on;
+ if(now){
+ btn.textContent=f.compare?'Stai confrontando il look':'Scegli cosa provare';
+ note.innerHTML=receipt?'<b>'+receipt+'</b>':'Solo ciò che indossi aumenta il Gayometro. Trascina Kewin per ruotarlo.'
+ }else{
+ const missing=info.price-cash,change=value-base;
+ btn.textContent=missing>0?'Ti mancano '+missing+' €':info.on?info.cut?'Taglio già in uso':'Togli · '+info.name:info.price?'Acquista e indossa · '+info.price+' €':info.cut?'Applica · '+info.name:'Indossa · '+info.name;
+ note.textContent=info.name+' · Gayometro '+(change>=0?'+':'')+change+' punti'+(value===100?' (massimo)':'')+(info.cut&&wear[3]?' · Toglie il cappello':info.key===5&&!info.cut&&!info.on&&hair?' · Copre il taglio':'')
+ }
+ renderFitting(performance.now())
+}
+function confirmLook(){
+ const f=fitting;if(!f||f.compare||f.selected===null)return;
+ const info=itemInfo(f.selected);
+ if(info.price>cash||info.cut&&info.on)return;
+ const {items,style}=tryLook(info),old=gayValue();
+ cash-=info.price;
+ if(info.cut)styleOwned.add(info.key);else closet.add(info.key);
+ wear=items;hair=style;dress();displayMeter();save();sound(info.price?'cash':'item');
+ f.selected=null;
+ refreshFitting(info.name+(info.on?' · Rimosso':' · In uso')+' · Gayometro '+old+'% → '+gayValue()+'%')
+}
+// Render a risoluzione indipendente dal mondo, con il renderer già usato per le scene.
+function renderFitting(now){
+ const f=fitting;if(!f||f.last&&now-f.last<40)return;
+ const cvs=$('mirror');if(!cvs)return;
+ f.last=now;
+ const scale=Math.min(2,Math.max(1.5,devicePixelRatio)),w=Math.round(cvs.clientWidth*scale),h=Math.round(cvs.clientHeight*scale);
+ if(!w||!h)return;
+ const r=theatre.renderer;
+ if(cvs.width!==w||cvs.height!==h||r.domElement.width!==w||r.domElement.height!==h){
+ cvs.width=w;cvs.height=h;r.setSize(w,h,false)
+ }
+ const c=f.eye,aspect=w/h,zoom=f.focus,span=Math.max(zoom?1.14:1.84,(zoom?.91:1.08)/aspect);
+ c.left=-span*aspect;c.right=span*aspect;c.top=span;c.bottom=-span;
+ const y=zoom?2.01:1.35;
+ c.position.set(0,y+(zoom?.18:1.08),6);c.lookAt(0,y,0);c.updateProjectionMatrix();
+ f.actor.body.rotation.y=f.angle;
+ f.actor.body.position.y=.018+Math.sin(now*.003)*.014;
+ r.render(f.room,c);
+ let ctx=cvs.getContext('2d');ctx.clearRect(0,0,w,h);ctx.drawImage(r.domElement,0,0,w,h)
+}
 function purchase(price,fn){if(cash<price)return;cash-=price;
  if(price>=45){let n=gainHP(price>=250?4:price>=90?2:1);if(n)toast('Nuovo acquisto · Gayometro +'+n)}
  sound('cash');fn()}
 function shopMenu(i){
  let choices=[],shop=shops[i];
- if(i===0)outfits.forEach(([name,price,bonus],j)=>{
- let slot=Math.max(0,j-2),cost=closet.has(j)?0:price,on=wear[slot]===j;
- choices.push(['<strong>'+(on?'Togli':cost?cost+' €':'Indossa')+'</strong>'+name+'<small>+'+bonus+' fascino permanente</small>',()=>purchase(cost,()=>{
- closet.add(j);wear[slot]=on?null:j;dress();shopMenu(0)
- }),cash<cost])});
+ if(i===0)return fittingRoom(false);
  if(i===1)choices.push(['Potenzia la tua auto',garage]);
  if(i===1)cars.forEach(([name,price,v,b],j)=>{
  let cost=owned.includes(j)?0:price;
@@ -3350,10 +3618,12 @@ function talk(a,reply=''){
  let index=((a.round||0)+Math.max(0,people.indexOf(a)))%rounds.length;
  let [question,answers,reactions]=rounds[index],order=[0,1,2],offset=Math.floor(rand()*3);
  order.push(...order.splice(0,offset));
- menu(a.name,'<p>'+reply+'</p>Interesse '+a.interest+'%<progress max="100" value="'+a.interest+'"></progress><p>«'+question+'»</p>',order.map(i=>[answers[i],()=>{
- let gain=i===0?30+Math.floor(hp*.08)+Math.min(10,charm()):i===1?10:-22;
+ menu(a.name,'<p>'+reply+'</p>Interesse '+a.interest+'% · Colpo di fulmine '+hitChance()+'%<progress max="100" value="'+a.interest+'"></progress><p>«'+question+'»</p>',order.map(i=>[answers[i],()=>{
+ const spark=i!==2&&rand()*100<hitChance();
+ let gain=(i===0?30+Math.min(10,charm()):i===1?10:-22)+(spark?6:0);
+ if(spark)sound('item');
  a.interest=Math.max(0,Math.min(100,a.interest+gain));a.round=(a.round||0)+1;
- if(a.interest<100)return talk(a,reactions[i]+' ('+(gain>0?'+':'')+gain+'%)');
+ if(a.interest<100)return talk(a,(spark?'♥ Hai fatto colpo! ':'')+reactions[i]+' ('+(gain>0?'+':'')+gain+'%)');
  resume();sound('match');match++;cash+=90;burst(a.p,true);say(a.p,'MATCH! +90 €');toast(a.name+' · '+reactions[i]);a.done=35;a.interest=0;a.round=0;
 
  }]))
@@ -3575,37 +3845,15 @@ function drawWork(){
 
 // Salone: acconciature, colore e trucco, con specchio 3D.
 const salon=['Diva Hair',-25,-465,0xda8bff];
-let hair=0,mirror=false,styleOwned=new Set([0]);
-function hairstyle(){
- if(hero.hair)hero.body.remove(hero.hair);
- let g=hero.hair=group(hero.body);
- if(hair===1)for(let i=-3;i<=3;i++)orb(g,0xff51b3,i*.13,2.28+.18*Math.cos(i*.5),0,.42,.49,.79);
- if(hair===2){orb(g,0xffdd83,0,2.2,-.08,1.14,.81,1.18);orb(g,0xffb93c,0,2.63,-.31,.61,.64,.62)}
- if(hair===3)for(let j=0;j<14;j++)orb(g,j%2?0x8b38ee:0xba68ff,.41*Math.cos(j*2.4),2.27+.15*Math.sin(j),.4*Math.sin(j*2.4),.53,.61,.49)
+let hair=0,styleOwned=new Set([0]);
+function hairstyle(target,style){
+ if(target.hair)target.body.remove(target.hair);
+ let g=target.hair=group(target.body);
+ if(style===1)for(let i=-3;i<=3;i++)orb(g,0xff51b3,i*.13,2.28+.18*Math.cos(i*.5),0,.42,.49,.79);
+ if(style===2){orb(g,0xffdd83,0,2.2,-.08,1.14,.81,1.18);orb(g,0xffb93c,0,2.63,-.31,.61,.64,.62)}
+ if(style===3)for(let j=0;j<14;j++)orb(g,j%2?0x8b38ee:0xba68ff,.41*Math.cos(j*2.4),2.27+.15*Math.sin(j),.4*Math.sin(j*2.4),.53,.61,.49)
 }
-function beauty(){
- mirror=true;
- let opts=['Ciuffo naturale','Cresta rosa','Chignon biondo','Ricci viola'].map((name,i)=>{
- let cost=styleOwned.has(i)?0:65;
- return ['<strong>'+(i===hair?'In uso':cost?cost+' €':'Applica')+'</strong>'+name,()=>purchase(cost,()=>{
- hair=i;styleOwned.add(i);wear[3]=false;dress();hairstyle();beauty()
- }),cash<cost]
- });
- for(let i of [4,3]){
- let cost=closet.has(i)?0:outfits[i][1];
- opts.push(['<strong>'+(cost?cost+' €':wear[i-2]?'Togli':'Applica')+'</strong>'+outfits[i][0],()=>purchase(cost,()=>{
- closet.add(i);wear[i-2]=!wear[i-2];dress();beauty()
- }),cash<cost])
- }
- menu('Diva Hair','<p>Taglio e makeup · '+cash+' €</p><canvas id="mirror" width="370" height="152" style="width:100%;border-radius:16px"></canvas>',opts,'ESCI',()=>{mirror=false});
- preview()
-}
-function preview(){
- let p=hero.p,old=hero.g.rotation.y;hero.g.rotation.y=0;let c=new T.PerspectiveCamera(33,370/152,.05,12);
- c.position.set(p.x+.7,p.y+2.18,p.z+3.1);c.lookAt(p.x,p.y+1.91,p.z);
- let studio=new T.Scene();studio.background=new T.Color(0x572786);studio.add(new T.HemisphereLight(0xfffaff,0xffd0ed,2.4));let lamp=new T.DirectionalLight(0xffeeee,1.8);lamp.position.set(1,2,3);studio.add(lamp);studio.add(hero.g);let canv=$('mirror'),ctx=canv.getContext('2d'),size=renderer.getSize(new T.Vector2());
- renderer.setSize(370,152,false);renderer.render(studio,c);world.add(hero.g);ctx.drawImage(renderer.domElement,0,0,370,152);renderer.setSize(size.x,size.y,false);hero.g.rotation.y=old;renderer.render(scene,cam)
-}
+function beauty(){fittingRoom(true)}
 let pin=null;
 const stops=[...shops,...stations.slice(0,2),salon,['Parco Idice',...parks,0x24ff98],['Piazza Neon',-7,4,0xffeb68],['Belvedere',85,-1169,0x93d9ff]];
 
@@ -3658,7 +3906,7 @@ function travel(x,z){
 
 // Atlante locale: geometrie del tour, percorso su Via Idice e punti selezionabili.
 const notes=[
- 'Giacche, accessori e bonus fascino. I capi già acquistati restano nel guardaroba.',
+ 'Prova i capi in 3D. Solo il look indossato aumenta il Gayometro e il fascino.',
  'Acquista o modifica la tua auto. Premi T al volante qui vicino per una consegna da 120 € in 46 secondi.',
  'Incontri, caffè e turni al bancone. Guadagni 12 € per ogni tazzina pulita.',
  'Piega e sigilla la posta di Monterenzio. Ogni busta vale 6 €.',
@@ -3800,10 +4048,10 @@ function interaction(){
 }
 function help(){
  if(mode==='dialog')return;
- menu('KEWIN WORLD',`${touchMode.matches?'<p>Usa la levetta per muoverti o guidare. Spingila fino al bordo per correre. Trascina lo sfondo per girare la visuale. Tocca la minimappa per viaggiare, la cornetta per i messaggi e Interagisci per parlare.</p>':''}<p>Progressi e acquisti salvati in questo browser. Segui il percorso giallo per vivere la storia di Kewin e Luca. Premi E per avanzare, 1, 2 o 3 per rispondere e ← per rileggere. Puoi uscire e riprendere la stessa battuta. Dopo la prima torna in piazza per l’epilogo. J apre il telefono con rubrica e messaggi. Il Gayometro parte da zero. Acquisti permanenti, appuntamenti e primi baci lo fanno crescere. Premi M per negozi, lavori e viaggi rapidi.</p>
+ menu('KEWIN WORLD',`${touchMode.matches?'<p>Usa la levetta per muoverti o guidare. Spingila fino al bordo per correre. Trascina lo sfondo per girare la visuale. Tocca la minimappa per viaggiare, la cornetta per i messaggi e Interagisci per parlare.</p>':''}<p>Progressi e acquisti salvati in questo browser. Segui il percorso giallo per vivere la storia di Kewin e Luca. Premi E per avanzare, 1, 2 o 3 per rispondere e ← per rileggere. Puoi uscire e riprendere la stessa battuta. Dopo la prima torna in piazza per l’epilogo. J apre il telefono con rubrica e messaggi. Il Gayometro parte da zero. I capi e i tagli danno punti solo se indossati. Più è alto, più puoi fare colpo e ottenere fino a 6 punti interesse extra. Al tavolo vale sulla prima risposta positiva o neutra, in strada su ogni risposta riuscita. Premi M per negozi, lavori e viaggi rapidi.</p>
  <p><b>WASD</b> · Cammina o guida<br>Mouse trascinato o ← → · Ruota la vista<br>Shift · Corri　 F · Sali / scendi<br>E · Parla o entra　 R · Radar<br>Spazio · Ventaglio o freno a mano<br>Esc · Pausa / chiudi</p>
  <p>Fra i cuori verdi ci sono i possibili match. Evita i cuori rosa. Guadagna con le buste alle Poste, la cassa del Conad e le tazzine all’Iced Bar.</p>
- <p style="font-size:12px">Mappa stilizzata da MonterenzioTour · © <a style="color:white" href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors (ODbL)</a> · ISTAT · Regione Emilia-Romagna (CC BY 4.0). Locali e vicende di fantasia.</p>`,mode==='game'?[['Destinazioni e viaggi · M',()=>{resume();atlas()}],['Rigioca la storia dall’inizio',()=>menu('Ricomincia','Riparti da Piazza Neon. Mantieni soldi, auto, guardaroba e tagli di capelli. Azzeri il Gayometro, la storia, i messaggi e le relazioni.',[['Ricomincia la storia',()=>{stage=0;memories={};love=newLove();hp=0;match=0;race=0;screen?.removeFromParent();screen=null;syncStory();travel(-7,4);save()}]],'ANNULLA')]]:[],mode==='game'?'RIPRENDI':'CHIUDI')
+ <p style="font-size:12px">Mappa stilizzata da MonterenzioTour · © <a style="color:white" href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors (ODbL)</a> · ISTAT · Regione Emilia-Romagna (CC BY 4.0). Locali e vicende di fantasia.</p>`,mode==='game'?[['Destinazioni e viaggi · M',()=>{resume();atlas()}],['Rigioca la storia dall’inizio',()=>menu('Ricomincia','Riparti da Piazza Neon. Mantieni soldi, auto, guardaroba e tagli di capelli. Azzeri il Gayometro, la storia, i messaggi e le relazioni.',[['Ricomincia la storia',()=>{stage=0;memories={};love=newLove();hp=0;wear=[];hair=0;dress();match=0;race=0;screen?.removeFromParent();screen=null;syncStory();travel(-7,4);save()}]],'ANNULLA')]]:[],mode==='game'?'RIPRENDI':'CHIUDI')
 }
 $('help').onclick=help;
 $('play').onclick=async()=>{
@@ -3915,7 +4163,7 @@ function ui(){
  let bearing=Math.atan2(guide.x-p.x,p.z-guide.z)+yaw;
  let instruction=d<(hunting()?2.7:4)?(driving?'F · Scendi':'E · Interagisci'):'↑↗→↘↓↙←↖'[(Math.round(bearing*4/PI)+8)%8]+'　'+km(d);
  if(touchMode.matches)instruction=instruction.replace(/^[FE] · /,'');
- $('hp').textContent=Math.round(hp)+'%';$('fill').style.width=hp+'%';$('score').textContent=cash+' €';$('count').textContent=match;
+ displayMeter();$('count').textContent=match;
  $('quest').innerHTML='<b>'+(race>0?Math.ceil(race)+' s':pin?'GPS':stage<chapters.length?(stage+1)+'/10':'♥')+' · '+title+'</b>'+text+(stage<chapters.length||pin||race>0?'<div class="distance">'+instruction+'</div>':'');
  goalRing.visible=d<64&&(stage<chapters.length||!!pin||race>0);goalRing.position.set(x,ground(x,z)+.18,z);
  $('status').innerHTML=[driving?cars[vehicle][0]+' · '+Math.round(Math.abs(car.v)*3.6)+' km/h':'',speed>0?'Caffè '+Math.ceil(speed)+' s':'',slow>0?'Lento':'',perfume>0?'Profumo '+Math.ceil(perfume)+' s':'',scan>0?'Radar '+Math.ceil(scan)+' s':touchMode.matches?'':cd>0?'R · '+Math.ceil(cd)+' s':'R · Radar'].filter(Boolean).map(s=>'<span>'+s+'</span>').join('');
@@ -3928,7 +4176,7 @@ let lastUI=0;
 function frame(now){
  requestAnimationFrame(frame);let dt=Math.min(.09,(now-clock)/1000);clock=now;
  if(engine){engine.frequency.value=54+Math.abs(car.v)*4;volume.gain.setTargetAtTime(mode==='game'&&driving&&!muted?.11:0,ac.currentTime,.04)}
- if(mode==='dialog'&&theatre)act(now);if(focusGame)drawFocus();if(shift)drawWork();if(now-lastSave>3000){save();lastSave=now}
+ if(mode==='dialog'&&fitting)renderFitting(now);else if(mode==='dialog'&&theatre)act(now);if(focusGame)drawFocus();if(shift)drawWork();if(now-lastSave>3000){save();lastSave=now}
  if(mode!=='game')return;
  refresh(hero.p);terrain(hero.p.x,hero.p.z);
  for(let left=dt;left>0;left-=1/75)step(Math.min(left,1/75));

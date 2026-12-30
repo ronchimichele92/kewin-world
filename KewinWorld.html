@@ -294,6 +294,18 @@ article button{display:block;margin:20px auto 10px;font-size:21px}
 #fullscreen[aria-pressed=true]{background:#7336a8}
 #screenNote{position:fixed;left:50%;transform:translateX(-50%);top:22%;text-align:center;max-width:90vw;width:390px;background:#23103af5;padding:12px 16px;border:1px solid #ffc8ef;border-radius:20px;pointer-events:none;z-index:5}
 :fullscreen{background:#140540}
+#info .mobile .pane .gestures{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 9px}
+#info .mobile .pane .gestures button{margin:0;gap:4px;padding:10px 4px;flex-direction:column;background:#794da845;border:1px solid #c693fe44;font-size:13px}
+#info .mobile .pane .gestures button:hover{background:#734195}
+.mobile .gestures svg{color:#ffa7d4}
+#info .mobile .pane .noteChoice{text-align:left;justify-content:start;padding:13px 15px;line-height:1.45}
+#info .mobile .pane .giftChoice{justify-content:space-between;text-align:left;flex-wrap:nowrap}
+.mobile .price{white-space:nowrap;color:#ffe08c}
+.mobile .effect{text-align:center;font-size:12px;color:#90f2d8;margin:-4px 0 12px}
+#info .mobile .bars .hintLove{color:#ffdc89}
+#info .mobile .pane .repair{color:#8bf5d4;border:1px solid #79ddc345}
+.mobile .letter{background:#fbe7d4;color:#552448;border-radius:14px;padding:17px 15px;text-align:center;margin:15px 0;font-weight:650}
+.mobile .letter svg{margin:0 auto 9px;color:#c02e70}
 </style>
 <canvas id="view"></canvas>
 <div id="hud" hidden>
@@ -2019,6 +2031,134 @@ const texting=[
  ['Ho appena rimesso i piedi nelle scarpe basse. Ti va di scoprire quanto sono alto davvero?','Si è rotta la zip del costume. Ho guadagnato due ore libere. Usciamo?'],
  ['Ti devo raccontare cosa ho trovato fra le scene tagliate. Prometto, niente telecamere.','Il cinema è chiuso. Abbiamo la scusa perfetta per parlare tutta la sera.']
 ];
+
+// I gesti sono legati al singolo contatto e agli appuntamenti conclusi.
+// Ogni testo e ogni regalo possono scambiarsi una volta, anche dopo un salvataggio.
+const court=[
+ {notes:[
+ ['Quando stacchi ti aspetto fuori. Porto io la colazione, per una volta.','Il mio forno ha appena perso il primato di cosa più calda della stanza.',8],
+ ['Sono passato davanti a un negozio vuoto. Ci ho visto la tua insegna.','Dimmi che aveva una vetrina enorme. E un posto per te vicino alla cassa.',10],
+ ['Ho detto al barista che mi piace il pasticcere. Pare lo sapesse già.','Amore, ho disegnato un cuore sulla tua brioche per SEI giorni di fila.',6]],
+ gifts:[['Un grembiule con le sue iniziali',24,9,'Me lo sono già messo. Papà ha chiesto se hai preso le misure abbracciandomi.'],['Due arance di Sicilia',6,7,'Domani vieni presto. La prima fetta di torta è tua.'],['Un vassoio d’argento',40,4,'È bellissimo. Però adesso ho paura di sporcarlo di burro.']],
+ mend:['Mi chiedi spesso se ho finito di lavorare. A volte mi sembra di dovermi scusare per il mio sogno.','Posso venire a farti compagnia mentre chiudi? Ti aiuto a tirare giù la serranda.','Ci vediamo quando hai tempo. Lascio scegliere a te.','Mi piace l’idea di uscire dal forno con qualcuno che mi aspetta.'],
+ invite:'Ho lasciato il cartello «chiuso» sulla porta e due piattini sul banco. Oggi voglio corteggiare io te. Vieni?',
+ ask:'Ho ancora un po’ di zucchero sul labbro. Posso darti un bacio prima che mi venga voglia di leccarlo via?'},
+ {notes:[
+ ['Ho trovato una strada per perderci. Ti fidi di me per una volta?','Porto la bussola. Prometto di tenerla in tasca.',7],
+ ['Mi piaci, Pietro. Te lo dico qui perché riguarda noi due.','Ho appena riletto questo messaggio tre volte in cima a una salita. Mi piaci anche tu.',10],
+ ['Mi piacerebbe camminare con te senza dover riempire tutti i silenzi.','Per me è la definizione di una bella giornata.',8]],
+ gifts:[['Una borraccia termica',22,7,'Il primo tè caldo in vetta ce lo beviamo insieme.'],['Una mappa piegata a mano',8,10,'Hai cerchiato il punto dove si vede la valle. Hai proprio capito dove scappo.'],['Un bracciale da trekking',32,5,'Lo provo domattina. Mi sa che per leggere le istruzioni dovrai venire anche tu.']],
+ mend:['Ho paura che ogni cosa che ti confido finisca per diventare una storia da raccontare a cena.','Dimmi tu con chi posso parlarne. Fino ad allora resta fra noi.','Possiamo vederci da soli la prossima volta.','Grazie. Poter scegliere a chi raccontarlo mi fa respirare.'],
+ invite:'Sto facendo un giro assurdo pur di passare davanti a casa tua. Mi risparmi altri due chilometri e usciamo insieme?',
+ ask:'Stavolta sono io che mi fermo. Ti posso baciare?'},
+ {notes:[
+ ['Aurora merita un bis. Elio merita qualcuno che gli porti le ciabatte. Mi candido.','Assunto. Sei in prova per due domeniche e un brunch.',10],
+ ['Ho trovato un glitter sul collo. Devo restituirtelo di persona?','Assolutamente. Si tratta di materiale di scena preziosissimo.',7],
+ ['Mi è rimasta in testa la tua risata quando ti sei tolto i tacchi.','Quella era tutta mia, neanche un grammo di Aurora.',9]],
+ gifts:[['Un paio di pantofole rosa',16,10,'Ti mando una foto appena finisco il bis. Finalmente il vero lusso.'],['Uno specchio da camerino',35,6,'Ha una luce che perdona le tre del mattino. Apprezzatissimo.'],['Una rosa di carta',7,8,'È finita tra le pagine del mio copione. Il prossimo numero lo dedico a te.']],
+ mend:['Quando faccio una battuta tutti ridono, anche se sto chiedendo aiuto. A volte lo fai anche tu.','Se vuoi puoi smettere di far ridere anche me. Come stai davvero, Elio?','La prossima volta ti offro un passaggio dopo il bis.','Stanco. E sollevato che qualcuno sia rimasto a sentire la risposta.'],
+ invite:'Buonasera, sono l’agente di Elio. Il mio cliente ha una cotta imbarazzante per te e chiede un tavolo per due. Confermi?',
+ ask:'Per una volta ho il terrore di sbagliare l’entrata. Ti va se ti bacio?'},
+ {notes:[
+ ['Ho pensato a te mentre facevo la spesa. Mi è sembrato un inizio bellissimo per un film.','Due uomini, una lista della spesa e una vita intera da decidere al reparto surgelati. Lo girerei domani.',9],
+ ['Mi piaci quando abbassi la macchina da presa e ti dimentichi di nasconderti.','Ho provato a risponderti con un video. Sono rosso fino alle orecchie. Ecco perché ti sto scrivendo.',10],
+ ['Stasera ho lasciato una sedia vuota accanto a me. Solo per te.','Se la prossima volta mi chiami, giuro che arrivo prima dei titoli di testa.',8]],
+ gifts:[['Due biglietti in ultima fila',14,10,'Posti 11 e 12. Il mio primo cinema, la mia fila preferita. Kewin, mi hai fregato.'],['Un taccuino per le sceneggiature',9,8,'Prima pagina. Interno, sera. Un regista cerca di capire come si invita fuori un ragazzo bellissimo.'],['Un ciak dorato',38,4,'La troupe impazzirà. Io però continuo a preferire le serate senza pubblico.']],
+ mend:['Quando mi sono aperto con te mi è sembrato che cercassi subito la battuta giusta. Io avevo ancora tanto da dire.','Scusa, mi sono agitato e ti ho interrotto. Da dove vuoi riprendere?','È che mi piaci e ho paura di fare scena muta. Possiamo andare più piano?','Da quando ho capito che volevo essere io il ragazzo seduto accanto a te. Ecco, stavolta sono riuscito a finire la frase.'],
+ invite:'Ho già fatto sette ciak di questo vocale. Te lo scrivo. Mi piaci, Kewin. Stasera vorrei invitarti io, senza la scusa del film. Vieni?',
+ ask:'Avevo preparato un discorso di due pagine. Adesso che mi guardi mi viene solo una domanda. Posso baciarti, Kewin?'}
+];
+const kissInterest=70,kissTrust=4;
+function loveHint(g){
+ if(g.kiss)return '♥ Vi siete già baciati.';
+ let needs=[];
+ if(g.dates<3)needs.push('almeno 3 appuntamenti');
+ if(g.interest<kissInterest)needs.push(kissInterest+'% di interesse');
+ if(g.trust<kissTrust)needs.push(kissTrust+'/5 di fiducia');
+ return (needs.length?'Primo bacio · '+needs.join(' · ')+'. ':'Ci siete quasi! ')+'Serve anche una risposta che lo conquisti durante la serata.'
+}
+function rememberMail(m){
+ love.inbox.unshift(m);
+ if(love.inbox.length>56){let k=love.inbox.findLastIndex(row=>row.reply);if(k>=0)love.inbox.splice(k,1)}
+}
+function canMend(g){return g.dates>0&&g.trust<5&&g.lastTalk!==g.dates}
+function canSend(g,key){
+ return g.met&&!love.draft&&!love.pending&&g[key+'At']!==g.dates&&(g[key]||[]).length<3
+}
+function courtIcon(gift){
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="23" height="23" aria-hidden="true"><path d="'+(gift?'M4 10V21H20V10M2 6H22V10H2ZM12 6V21M12 6C1 7 6-4 12 6C18-4 23 7 12 6Z':'M2 5H22V19H2ZM2 6L12 14L22 6')+'"/></svg>'
+}
+function gestures(i,el){
+ let g=love.guys[i];
+ if(!g.met||love.draft||love.pending)return;
+ let wrap=document.createElement('div');wrap.className='gestures';
+ for(let key of ['notes','gifts']){
+ const gift=key==='gifts',btn=document.createElement('button');
+ btn.innerHTML=courtIcon(gift)+(gift?'Fai un regalo':'Scrivigli');
+ btn.onclick=()=>chooseGesture(i,key);
+ wrap.append(btn)
+ }
+ el.querySelector('.bars').after(wrap)
+}
+function chooseGesture(i,key){
+ const g=love.guys[i],name=boyName(i),gift=key==='gifts',used=g[key]||[],list=court[i][key];
+ const back=()=>profile(i),title=gift?'Un regalo per '+name:'Scrivi a '+name;
+ let intro='<div class="sub"><span>Interesse '+g.interest+'%</span><span>'+(gift?'Disponibili '+cash+' €':'Fiducia '+g.trust+'/5')+'</span></div>';
+ if(!canSend(g,key)){
+ let reason=used.length===list.length?'Avete già scambiato tutti i '+(gift?'regali.':'messaggi romantici.'):'Hai già '+(gift?'mandato un regalo':'scritto un messaggio romantico')+'. Potrai farlo di nuovo dopo il prossimo appuntamento.';
+ return phonePage(title,intro+'<p>'+reason+'</p>',[['Leggi la chat',()=>phoneThread(i),'inbox']],back)
+ }
+ intro+='<p>'+(gift?'Un regalo tra un appuntamento e l’altro. Scegli qualcosa che parli di lui.':'Puoi mandare un messaggio romantico tra un appuntamento e l’altro. Tocca una frase per inviarla.')+'</p>';
+ let options=[];
+ list.forEach((v,j)=>{
+ if(used.includes(j))return;
+ let label=gift?'<span>'+v[0]+'</span><span class="price">'+v[1]+' €</span>':v[0];
+ options.push([label,()=>{
+ if(!gift)return sendGesture(i,key,j);
+ phonePage(title,intro+'<div class="letter">'+courtIcon(true)+v[0]+'</div>',[['Acquista e invia · '+v[1]+' €',()=>sendGesture(i,key,j),'inbox',cash<v[1]],['Scegli un altro regalo',()=>chooseGesture(i,key)]],()=>chooseGesture(i,key))
+ },gift?'giftChoice':'noteChoice',gift&&cash<v[1]])
+ });
+ if(gift&&options.every(o=>o[3]))intro+='<p class="warning">Ti mancano euro. Fai un turno al bar, alle Poste o al Conad.</p>';
+ phonePage(title,intro,options,back)
+}
+function sendGesture(i,key,j){
+ const g=love.guys[i],v=court[i][key][j],gift=key==='gifts';
+ if(!canSend(g,key)||g[key]?.includes(j)||gift&&cash<v[1])return;
+ if(gift)cash-=v[1];
+ (g[key]??=[]).push(j);g[key+'At']=g.dates;
+ const before=g.interest;
+ g.interest=Math.min(100,before+v[2]);
+ rememberMail({from:i,when:phoneTime(love.phoneClock||0),read:true,id:++love.serial,outgoing:true,
+  reply:gift?'🎁 Per te · '+v[0]:v[0],text:gift?v[3]:v[1],effect:'Interesse +'+(g.interest-before)+' · '+g.interest+'%'+(gift?' · −'+v[1]+' €':'')});
+ sound(gift?'cash':'item');planInvitation(i);save();phoneThread(i)
+}
+// Un chiarimento gratuito per serata conclusa. La fiducia si recupera parlando.
+const gettingCloser=[
+ ['Di solito quando mi chiedono cosa sogno rispondo «una pasticceria». In realtà vorrei anche la domenica libera.','Quella in cui andiamo al mercato e torniamo a letto col pane caldo?','Potremmo iniziare con una domenica al mese.','Sì. E guai a chi mette la sveglia.'],
+ ['Tutti pensano che sappia sempre dove andare. Quando ho paura finisco per camminare più in fretta.','Allora la prossima volta ti chiedo di fermarci. Anche se sei tu la guida.','Puoi dirmelo quando succede.','Grazie. A volte mi basta che qualcuno si accorga del passo.'],
+ ['Sai cosa mi manca quando torno dal locale? Qualcuno a cui raccontare tutte le cose buffe che sono successe dietro le quinte.','Chiamami quando stacchi. Voglio sapere del ballerino che ha perso un sopracciglio.','Domani mattina me lo racconti davanti a un caffè?','Il sopracciglio l’avevo io. Attaccato al gomito.'],
+ ['La prima volta che ho detto a mia madre che mi piaceva un ragazzo mi ha chiesto come si chiamava. Tutto qui.','Sembra una domanda piccola. Ti sei sentito finalmente libero di parlarle di lui?','Vorrei riuscire a parlarne così anch’io.','Sì. A cena ho parlato solo di lui. Mamma mi ha passato il pane ridendo.']
+];
+function makeUp(i){
+ const g=love.guys[i],p=profiles[i],gentle=g.cleanDate||g.lastTalk!==undefined&&!g.lastGentle,m=gentle?gettingCloser[i]:court[i].mend;
+ if(!canMend(g)||love.pending||love.draft)return profile(i);
+ function finish(points){
+ if(!canMend(g))return;
+ let delta=Math.min(points,5-g.trust);
+ g.lastGentle=!!gentle;g.lastTalk=g.dates;g.trust+=delta;planInvitation(i);save();sound('item');
+ datePanel(i,'Un po’ più vicini',p.name,points===2?m[3]:gentle?['Una al mese. La segno sul calendario, eh.','Ci provo. Mi viene più facile dirlo a te che alla mia squadra.','Affare fatto. Però prendilo doppio, sarà una storia lunga.','Se vuoi fare le prove con me, io ti ascolto.'][i]:['Facciamo così. Ti scrivo appena riesco a liberarmi.','Va bene. Cominciamo con una passeggiata, solo io e te.','Grazie. Magari durante il viaggio trovo le parole.','Sì. Ho passato anni a tagliare i silenzi dai miei film. Con te posso lasciarli.'][i],'hand',[['Torna al profilo',()=>profile(i)],['Ci sentiamo presto.',resume]],'Chiarimento','+'+delta+' fiducia')
+ }
+ const answers=shuffle([[m[1],()=>finish(2)],[m[2],()=>finish(1)]]);
+ datePanel(i,'Possiamo parlarne?',p.name,m[0],'quiet',[...answers,['Mi serve un momento. Ne riparliamo.',()=>profile(i)]],'Chiarimento')
+}
+function interested(i){
+ const g=love.guys[i];
+ return g.met&&g.dates>=1&&g.flirt&&!g.ex&&!g.kiss&&g.trust>=2&&g.interest>=35&&love.partner===null
+}
+function planInvitation(i){
+ const g=love.guys[i];
+ if(interested(i)&&!g.tookLead)love.next=Math.min(love.next,6)
+}
 const phoneUnread=()=>love.inbox.filter(m=>!m.read).length;
 function phoneBadge(){
  const n=phoneUnread()+(love.pending?1:0),button=$('phone');
@@ -2038,6 +2178,15 @@ function tickPhone(dt){
  love.phoneClock=(love.phoneClock||0)+dt;
  love.next-=dt;if(love.next>0)return;
  love.next=38+Math.floor(rand()*32);
+ // Quando l'interesse è reciproco il ragazzo si fa avanti anche se c'è già un invito.
+ const lead=love.guys.findIndex((g,i)=>interested(i)&&!g.tookLead);
+ if(lead>=0&&!love.pending&&!love.draft){
+ const g=love.guys[lead],old=love.inbox.find(m=>m.from===lead&&!m.reply);
+ if(old){old.replaced=true;old.read=true;old.reply='Invito aggiornato'}
+ g.tookLead=true;g.lastText=love.phoneClock;love.lastMail='known';g.invites++;
+ rememberMail({from:lead,text:court[lead].invite,when:phoneTime(love.phoneClock),read:false,reply:'',id:++love.serial,lead:true});
+ toast('♥ '+boyName(lead)+' ti ha scritto. Apri il telefono!');sound('item');save();return
+ }
  const open=love.inbox.filter(m=>!m.reply);
  const contacts=love.guys.map((g,i)=>i).filter(i=>love.guys[i].met&&!open.some(m=>m.from===i));
  let hidden=open.filter(m=>m.from===-1).length;
@@ -2060,9 +2209,7 @@ function tickPhone(dt){
    g.invites++;g.lastText=love.phoneClock;love.lastMail='known'
  }
  let m={from,surprise,text,when:phoneTime(love.phoneClock),read:false,reply:'',id:++love.serial};
- love.inbox.unshift(m);
- // Non scartare mai una proposta rimasta senza risposta.
- if(love.inbox.length>56){let k=love.inbox.findLastIndex(row=>row.reply);if(k>=0)love.inbox.splice(k,1)}
+ rememberMail(m);
  toast('✉ '+(from<0?'Numero anonimo':boyName(from))+' · Premi J per leggere');
  phoneBadge();sound('item');save()
 }
@@ -2198,8 +2345,9 @@ function profile(i,back=phoneContacts){
    g.met=true;love.next=Math.min(love.next,7);sound('cash');save();profile(i,back)
   },'inbox'])
  }else{
-  intro+='<div class="bars"><b>Interesse '+g.interest+'%</b><progress value="'+g.interest+'" max="100"></progress>Fiducia '+g.trust+'　·　Appuntamenti '+g.dates+'<small>'+(g.kiss?'♥ Vi siete già baciati.':'Per il bacio servono almeno 3 appuntamenti, 75% di interesse, fiducia al massimo e un’intesa riuscita quella sera.')+'</small></div>';
+  intro+='<div class="bars"><b>Interesse '+g.interest+'%</b><progress value="'+g.interest+'" max="100"></progress>Fiducia '+g.trust+'/5　·　Appuntamenti '+g.dates+'<small class="hintLove">'+loveHint(g)+'</small></div>';
   if(!love.pending&&!love.draft){
+   if(canMend(g))options.push(['Parliamone · '+(g.cleanDate?'Aumenta':'Recupera')+' fiducia',()=>makeUp(i),'repair']);
    if(partner)options.push(['♥ Un momento insieme',()=>extraTime(i),'inbox']);
    options.push(['Invita a un appuntamento',()=>startDate(i),partner?'':'inbox']);
    if(g.kiss&&!partner)options.push([love.partner!==null?'Parla dei tuoi sentimenti':'Chiedigli di essere il tuo ragazzo',()=>propose(i)]);
@@ -2214,7 +2362,8 @@ function profile(i,back=phoneContacts){
   let x=pos.x,z=pos.z;travel(x,z);safe=7;
   toast('Sei vicino a '+p.name+' · J per il telefono')
  }]);
- phonePage(p.name,intro,options,back)
+ const profileScreen=phonePage(p.name,intro,options,back);
+ if(met)gestures(i,profileScreen)
 }
 function phoneMessages(){
  let entries=[];
@@ -2226,7 +2375,7 @@ function phoneMessages(){
  let i=m.from,unread=i<0?!m.read:love.inbox.some(r=>r.from===i&&!r.read);
  let label=i<0?'Numero anonimo':boyName(i);
 
- return [badgeAvatar(i)+'<span class="meta"><time>'+m.when+'</time>'+(unread?'<b class="new">● </b>':'')+label+'<small>'+ (m.text.length>49?m.text.slice(0,49)+'…':m.text)+'</small><small>'+ (m.reply||'Da rispondere')+'</small></span>',()=>phoneThread(i,m.id),'contact']
+ return [badgeAvatar(i)+'<span class="meta"><time>'+m.when+'</time>'+(unread?'<b class="new">● </b>':'')+label+'<small>'+ (m.text.length>49?m.text.slice(0,49)+'…':m.text)+'</small><small>'+ (i>=0&&love.inbox.some(other=>other.from===i&&!other.reply)?'Invito in attesa':m.outgoing?m.effect:m.reply||'Da rispondere')+'</small></span>',()=>phoneThread(i,m.id),'contact']
  });
  phonePage('Messaggi',entries.length?'':'<div class="empty"><svg width="72" height="72" viewBox="0 0 64 64" fill="#87caff">'+appArt[1][1]+'</svg>Nessun messaggio<small>Aggiungi un contatto o esplora la città per ricevere un invito.</small></div>',opts,phone)
 }
@@ -2237,13 +2386,17 @@ function phoneThread(i,id){
  save();
 
  let html='<div class="threadIntro">'+badgeAvatar(i)+'<div>'+(anonymous?'Numero nascosto':phoneNumbers[i])+'</div></div>';
- function bubble(m){return '<div class="bubble">'+m.text+'<small>'+m.when+'</small></div>'+(m.reply?'<div class="bubble mine">'+m.reply+'<small>Inviato　✓✓</small></div>':'')}
+ function bubble(m){
+ const theirs='<div class="bubble">'+m.text+'<small>'+m.when+'</small></div>';
+ const mine=m.reply&&!m.replaced?'<div class="bubble mine">'+m.reply+'<small>Inviato　✓✓</small></div>':'';
+ return m.outgoing?mine+theirs+'<div class="effect">'+m.effect+'</div>':theirs+mine
+ }
  html+=messages.slice().reverse().map(bubble).join('');
  if(active){
   if(anonymous)html+='<p class="warning">Invito al buio. Se arriva una ragazza perdi 15 punti Gayometro. Rifiutare non costa nulla.</p>';
   function answer(yes){
    if(active.reply||yes&&(love.pending||love.draft))return;
-   active.reply=yes?'Ci sto! A tra poco.':'Stasera passo, grazie.';
+   active.reply=yes?(active.lead?'Mi piaci anche tu. Stasera sono tutto tuo.':'Ci sto! A tra poco.'):'Stasera passo, grazie.';
    active.read=true;
    if(!yes){save();phoneThread(i,id);return}
    if(anonymous&&active.surprise.girl!==undefined){
@@ -2251,7 +2404,7 @@ function phoneThread(i,id){
    }
    let guy=anonymous?active.surprise.guy:i;
    if(anonymous){love.guys[guy].met=true;active.reply+=' · '+boyName(guy)}
-   save();startDate(guy)
+   startDate(guy,!!active.lead)
   }
   if(love.pending||love.draft)options.push(...phoneTasks());
   else if(race>0)options.push(['Completa prima la consegna',()=>{},'inbox',true]);
@@ -2259,6 +2412,10 @@ function phoneThread(i,id){
   options.push(['Rispondi più tardi',phoneMessages],['Rifiuta gentilmente',()=>answer(false)])
  }
 
+ if(!anonymous){
+ if(!love.pending&&!love.draft&&canSend(love.guys[i],'notes'))options.push(['Scrivigli un messaggio',()=>chooseGesture(i,'notes')]);
+ options.push(['Profilo di '+boyName(i),()=>profile(i,()=>phoneThread(i,id))])
+ }
  let pane=phonePage(anonymous?'Invito al buio':boyName(i),html,options,phoneMessages).querySelector('.pane');
  pane.scrollTop=pane.scrollHeight
 }
@@ -2345,12 +2502,24 @@ function tableStory(i){
  }
  return {i,script,n:0,tag:g.dates<tales.length?tales[g.dates][0]:'Un tavolo per due',event,good:0}
 }
-function startDate(i){
+function startDate(i,invited=false){
  if(love.pending)return jealousy();
  if(love.draft){if(love.draft.i!==i)return menu('Appuntamento in corso','Prima concludi la serata con '+boyName(love.draft.i)+'.',[['Riprendi',renderDate]]);return renderDate()}
  if(race>0)return menu('Consegna in corso','Completa la consegna prima di sederti al tavolo.');
  love.guys[i].met=true;
- love.draft=tableStory(i);renderDate()
+ // Anche l'invito accettato dalla rubrica chiude la proposta già in chat.
+ const openInvite=love.inbox.find(m=>m.from===i&&!m.reply);
+ if(openInvite){openInvite.read=true;openInvite.reply='Ci vediamo al bar!';invited=!!openInvite.lead}
+ love.draft=tableStory(i);
+ if(invited){
+ love.draft.script.unshift({name:boyName(i),text:[
+ 'Ho scritto il tuo nome sul tavolo con lo zucchero a velo. Ho dovuto rifarlo tre volte. Continuavo ad appoggiarci i gomiti.',
+ 'Avevo preparato un itinerario con sette tappe per dirti che mi piaci. Poi ho pensato che potevo dirtelo subito.',
+ 'Ti giuro, ho una sala intera ai miei piedi ogni sabato. E adesso per invitarti fuori ho dovuto chiedere aiuto al mio gatto.',
+ 'Lo sai che ho chiesto al barista di tenermi questo tavolo per tre sere di fila? Ci ho messo tanto a trovare il coraggio di premere Invio.'
+ ][i],mood:'shy',kind:'Stasera ti ho invitato io'})
+ }
+ renderDate()
 }
 function renderDate(){
  let d=love.draft;if(!d)return phone();
@@ -2361,10 +2530,10 @@ function renderDate(){
  let opts=row.answers?row.answers.map(a=>[a.text,()=>{
  let rank=a.rank;
  if(row.kind==='Ricordi'&&rank!==0)rank=2;
- let pts=[11,4,-7][rank],before=g.interest;
+ let pts=[11,5,-4][rank],before=g.interest;
  g.interest=Math.min(100,Math.max(0,g.interest+pts));
  g.trust=Math.max(0,Math.min(5,g.trust+(rank===0?1:rank===2?-1:0)));
- if(!rank)d.good++;
+ if(!rank)d.good++;if(rank===2)d.stumbled=true;
  if(row.kind==='Ricordi'&&rank===0){
  const [title,opening,ask,pairs]=detours[i];
  const answers=shuffle([0,1,2]).map(j=>({text:pairs[j][0],reply:pairs[j][1],rank:[[0,1,2],[1,0,2],[2,1,0],[1,0,2]][i][j]}));
@@ -2378,18 +2547,20 @@ function renderDate(){
 function dateEnd(){
  const d=love.draft,i=d.i,p=profiles[i],g=love.guys[i];
  if(!d.scored){
- d.scored=true;g.dates++;g.seen.push(d.event);
+ d.scored=true;g.cleanDate=!d.stumbled;g.dates++;g.seen.push(d.event);
  d.reward=gainHP(g.dates===1?3:(d.good?1:0));g.log.push(twists[d.event][0]);
  if(g.dates===2)d.special='Vorrei '+p.token+'. Dico sul serio. ';
  }
- const kiss=g.interest>=75&&g.trust>=5&&g.dates>=3&&d.good>=1;
+ const kiss=g.interest>=kissInterest&&g.trust>=kissTrust&&g.dates>=3&&d.good>=1;
+ const asks=kiss&&!g.kiss&&interested(i);
  let options=[],msg=d.special||'';
- if(kiss&&!g.kiss)msg+='Mi sento bene con te. Hai presente quando ti dimentichi che ci sono anche gli altri tavoli?';
+ if(asks)msg+=court[i].ask;
+ else if(kiss&&!g.kiss)msg+='Mi sento bene con te. Hai presente quando ti dimentichi che ci sono anche gli altri tavoli?';
  else if(g.kiss)msg+=love.partner===i?'Mi piace scoprire che posso ancora farti arrossire.':'Stasera vorrei capire dove stiamo andando.';
  else msg+=g.trust<2?'Credo che ci siamo capiti solo a metà. Mi piacerebbe che la prossima volta mi ascoltassi un po’ di più.':'Una domanda prima del conto. Che cosa vorresti da me?';
- if(kiss||g.kiss&&g.trust>=4&&g.interest>=70&&d.good)options.push(['Posso baciarti?',()=>resolveDate('kiss')]);
+ if(kiss||g.kiss&&g.trust>=kissTrust&&g.interest>=kissInterest&&d.good)options.push([asks?'Sì, mi va. Vieni qui.':'Posso baciarti?',()=>resolveDate('kiss')]);
  else options.push(['Mi piacerebbe baciarti.',()=>resolveDate('wait')]);
- options.push([g.dates===2?'Promesso, ci sarò.':'Mi piaci. Rivediamoci con calma.',()=>resolveDate('flirt')]);
+ options.push([asks?'Mi piaci, ma vorrei aspettare.':g.dates===2?'Promesso, ci sarò.':'Mi piaci. Rivediamoci con calma.',()=>resolveDate(asks?'slow':'flirt')]);
  options.push([love.partner===i?'Torniamo a casa insieme.':'Per ora preferisco restare amici.',()=>resolveDate('friend')]);
  datePanel(i,d.outing?'Prima di salutarci':'Prima del conto',p.name,msg,'shy',options,'Appuntamento '+g.dates,'+'+d.reward+' Gayometro')
 }
@@ -2409,6 +2580,10 @@ function resolveDate(type){
 function romantic(i,type){
  let p=profiles[i],g=love.guys[i];
  g.flirt=true;g.open=false;g.promise=g.promise||g.dates===2&&type==='flirt';love.pending=null;
+ if(type==='slow'){
+ save();return shortScene(i,'Con calma',[[null,'Certo. Grazie per avermelo detto. Ti va di restare con me ancora un po’?','hand']])
+ }
+ if(type!=='kiss')planInvitation(i);
  if(type==='kiss'){
  let first=!g.kiss;g.kiss=true;
  if(!first)g.onLocation=false;
@@ -2417,10 +2592,10 @@ function romantic(i,type){
  let line=['Mi sono messo lo zucchero sul labbro apposta. Mi sa che hai capito perché.','Ci siamo solo noi. Sì, Kewin. Vieni qui.','Senza trucco e senza luci di scena. Questo bacio me lo prendo come Elio.','Stasera la cinepresa è a casa. Per ricordarmi questo momento basti tu.'][i];
  return datePanel(i,first?'Primo bacio':'Ancora un bacio',p.name,line,'kiss',love.partner===i?[['Rimaniamo qui ancora un po’.',resume]]:[['Ti va di essere il mio ragazzo?',()=>propose(i)],['Prendiamoci ancora tempo.',resume]],'Cuori in valle',first?'+'+pts+' Gayometro':'♥')
  }
- save();shortScene(i,type==='wait'?'Un passo alla volta':'Ci rivediamo?',[[null,type==='wait'?'Non ancora. Voglio fidarmi di te anche quando la serata prende una piega storta. Restiamo un altro po’ qui.':g.promise?'Allora conto su di te per '+p.token+'. Segnalo sul calendario!':'Mi va. La prossima volta scelgo io il dolce.',type==='wait'?'quiet':'heart']])
+ save();shortScene(i,type==='wait'?'Un passo alla volta':'Ci rivediamo?',[[null,type==='wait'?(g.dates<3?'Prima voglio conoscerti meglio. Ho ancora un sacco di cose da scoprire di te.':g.trust<kissTrust?'Ho bisogno di ritrovare un po’ di fiducia. Possiamo parlarne, quando vuoi.':g.interest<kissInterest?'Mi piace passare il tempo con te, ma non so ancora cosa provo. Mi scrivi domani?':'Oggi non siamo riusciti a capirci. Ripartiamo con calma la prossima volta?'):g.promise?'Allora conto su di te per '+p.token+'. Segnalo sul calendario!':'Mi va. La prossima volta scelgo io il dolce.',type==='wait'?'quiet':'heart']])
 }
 function sideline(i){
- let g=love.guys[i];g.ex=true;g.flirt=false;g.open=false;g.promise=false;
+ let g=love.guys[i];g.ex=true;g.cleanDate=false;g.flirt=false;g.open=false;g.promise=false;
  if(love.partner===i)love.partner=null;
  let a=boys[i];if(i===3)syncStory();else a.p.set(a.home[0],ground(...a.home),a.home[1]);
 }
@@ -2450,7 +2625,7 @@ function jealousy(){
  ],'Gelosia')
 }
 function propose(i){
- let g=love.guys[i];if(!g.kiss||g.trust<4||g.interest<70)return shortScene(i,'Ci serve tempo',[[null,'Prima vorrei ritrovare la fiducia. Rivediamoci senza fretta.','quiet']]);
+ let g=love.guys[i];if(!g.kiss||g.trust<kissTrust||g.interest<kissInterest)return shortScene(i,'Ci serve tempo',[[null,'Prima vorrei ritrovare la fiducia. Rivediamoci senza fretta.','quiet']]);
  if(love.partner!==null&&love.partner!==i){love.pending={i,other:love.partner,type:'kiss',committed:true};return jealousy()}
  let other=love.guys.findIndex((v,j)=>j!==i&&v.flirt&&!v.open);
  if(other!==-1){love.pending={i,other,type:'kiss',committed:false};return jealousy()}
